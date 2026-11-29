@@ -1,0 +1,7 @@
+# Gorev 057: YouTube videolarini siteye "Videolar" sekmesine al; /oyun sekmesinde SADECE oynanabilir oyun olsun
+
+Muhammet: "YouTube'dan gelenleri video sekmesine atalim, oyun sekmesinde oynanabilir hali olsun." (YouTube Shorts'ta dokununca video durur, isaretleme yapilamaz; oynamak isteyen /oyun'a gider.)
+1) Sitenin ust menusunu ve mevcut sayfalari incele (gorev 044: /haberler arsivi ve YouTube RSS gommesi). "Videolar" adinda bir sekme/sayfa yoksa olustur (/videolar) ve menuye ekle (mobil acilir menu 048 ile uyumlu). Varsa onu kullan.
+2) /videolar: kanalin TUM videolarini (bulten, Shorts, oyun Shorts, uzun videolar) YouTube RSS/feed'inden otomatik listele (gunluk guncelleme, mevcut gunluk adim varsa ona bagla); her kartta YouTube gommesi (youtube-nocookie, tembel yukleme/lazy: once kucuk resim, tikla oynat) ve baslik; en yeni ustte; kategoriler/filtre: Bultenler, Oyun, Diger (basliktan: "Bülten"/"Akşam Bülteni" -> Bultenler, "Tehlikeyi Bul"/"Oyun" -> Oyun). Oyun kategorisinde her kartin altinda "Oyunu oyna" butonu -> /oyun. Sayfada SEO (title, description, canonical, VideoObject JSON-LD gerekliyse) ve sitemap'e ekleme.
+3) /oyun: sayfada YouTube gommesi varsa kaldir (oyun sayfasi SADECE oynanabilir oyun + mevcut SEO metni/SSS); sayfanin altina "Oyun videolarini izle" -> /videolar (Oyun filtresi) baglantisi koy.
+4) Yayinla; /, /videolar, /oyun, /haberler adreslerini curl ile 200 dogrula; 360, 800, 1280 px'te yatay tasma yok kontrolu (headless). Telegram'a kisa sonuc yaz (&& ile bagla, anahtar yazdirma, hata olursa exit 1).
