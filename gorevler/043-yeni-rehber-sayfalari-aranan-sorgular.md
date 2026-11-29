@@ -1,6 +1,6 @@
 # Gorev 043: Google'da aranan sorgulara gore 2 yeni rehber sayfasi
 
-Search Console (son 3 ay): 52 tiklama, yaklasik 1.010 gosterim, ort. konum 9,7. Aranan ama sitemizde karsiligi olmayan/zayif sorgular: "isg egitimi yenileme suresi" (8 gosterim), "isg korkuluk yuksekligi" (6 gosterim). Ayrica "isg forum", "forum isg" (toplam ~84 gosterim) aranmis; sitede forum/soru-cevap bolumu var mi kontrol et, yoksa Telegram'da yaz (yeni bolum acma, sadece bildir).
+Search Console (son 3 ay): 52 tiklama, yaklasik 1.010 gosterim, ort. konum 9,7. Aranan ama sitemizde karsiligi olmayan/zayif sorgular: "isg egitimi yenileme suresi" (8 gosterim), "isg korkuluk yuksekligi" (6 gosterim). Ayrica "isg forum", "forum isg" (toplam ~84 gosterim) aranmis; sitede FORUM VAR (kullanici teyit etti). Forum ana sayfasinin ve forum konu sayfalarinin Google'a acik oldugunu kontrol et: robots.txt/noindex engeli, sitemap'te forum adresleri, title/meta ("ISG Forum | Is Sagligi ve Guvenligi Forumu - isg-pro.com" gibi, 60 karakter alti), canonical, ana sayfadan ve menuden forum baglantisi, forum konularinin birbirine ic baglantisi. Eksik veya engel varsa duzelt, yayinla, curl ile dogrula.
 
 Yap (bana sormadan; mevzuati resmi metinden KENDIN dogrula, Kanun/Yonetmelik maddesini karistirma, dogrulayamadigini yazma):
 1. /rehber altinda iki yeni sayfa: (a) "Is sagligi ve guvenligi egitimi yenileme suresi" (Calisanlarin Is Sagligi ve Guvenligi Egitimlerinin Usul ve Esaslari Hakkinda Yonetmelik: tehlike sinifina gore yenileme araligi, ilk egitim, isyeri degisikligi, is kazasi sonrasi durumlar); (b) "Korkuluk yuksekligi ve yuksekte calisma" (Yapi Islerinde Is Sagligi ve Guvenligi Yonetmeligi ve ilgili standartlar: guvenlik korkuluklari, yukseklik/ara korkuluk/topuk tahtasi olculeri; resmi metinden dogrula).
@@ -8,4 +8,4 @@ Yap (bana sormadan; mevzuati resmi metinden KENDIN dogrula, Kanun/Yonetmelik mad
 3. Sitemap'e ekle, /rehber liste sayfasindan ve ana sayfadan ic baglanti ver, ilgili mevcut rehberlerden de baglan. Ucretsiz indirilebilir belge ekleme.
 4. Yayinla, 2 adresi curl ile ac, 200 ve yeni icerigi dogrula.
 5. Git: -c user.name=isgpro-ajan -c user.email=ajan@isg-pro.com. Anahtarlari yazdirma.
-6. Bitince Telegram'a: iki sayfanin adresi, kelime sayisi, dogruladigin mevzuat maddeleri, dogrulayamadiklarin, forum durumu. Mesaji SADECE yayin dogrulandiktan sonra gonder (&& ile bagla). Hata olursa exit 1.
+6. Bitince Telegram'a: iki sayfanin adresi, kelime sayisi, dogruladigin mevzuat maddeleri, dogrulayamadiklarin, forum icin yaptigin duzeltmeler. Mesaji SADECE yayin dogrulandiktan sonra gonder (&& ile bagla). Hata olursa exit 1.
