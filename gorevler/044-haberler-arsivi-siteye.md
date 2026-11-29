@@ -1,0 +1,13 @@
+# Gorev 044: Aksam bultenlerini isg-pro.com'a "Haberler" arsivi olarak yukle (her gun otomatik)
+
+Su an sitede /videolar sayfasinda sadece 2 video var. Her aksam bulteni siteye de koy: bu Google'da haber aramalarindan (yer, olay, konu) trafik getirir.
+
+Yap (bana sormadan, aksam bulteni haberlerini siteye eklemeyi KALICI gunluk adim yap):
+1. Sitede /haberler (liste, yeniden eskiye) ve her bulten icin /haberler/<tarih>-<kisa-baslik> (ornek: /haberler/2026-11-28-besni-yem-karma-makinesi-germencik-trafo) sayfalari olustur. Her sayfa: h1 (haber odakli baslik, yer + olay), tarih, kisa ozet, Mark'in haber metni (yazi olarak), Muhammet'in uzman gorusu (yazi olarak), kaynaklar listesi (baslik + link varsa), ilgili rehber/talimat sayfalarina ic baglanti (ornek: elektrik kazasi -> ilgili rehber; yukseklikten dusme -> iskele rehberi), sayfa sonunda isg-pro.com cozumu (belge isteme, termin takibi, kurulum onayi). Benzersiz title (60 karakter alti), meta description (155 alti), canonical (https://isg-pro.com/..., www'suz), NewsArticle JSON-LD, sitemap'e ekleme, /videolar ve ana sayfadan baglanti.
+2. Baslangic icin elindeki bultenleri yukle: gorevler/ref/mark_NN.txt ve muhammet_NN.txt dosyalari (26, 27, 28 Kasim) ve ciktilar dalindaki bulten/<tarih>/ klasorlerinden varsa. Eldeki baska bulten metni varsa (~/isgpro arsivi, gonderilmis Telegram mesajlari) onlari da tarih sirasiyla ekle; olmayanlari uydurma.
+3. YouTube videosu: sitede YOUTUBE_KANAL ayari veya /videolar.json'daki kanal adresinden kanalin RSS akisini (youtube.com/feeds/videos.xml?channel_id=...) oku; bulten basligi/tarihiyle eslesen video varsa kimligini ekle ve sayfaya gomulu oynatici (youtube-nocookie) + VideoObject semasi koy, /videolar'a da ekle. Eslesmeyen bultende video blogunu hic koyma (uydurma kimlik yok).
+4. Haber dili: yalnizca kaynakli, dogrulanmis bilgi; olu/yarali sayisi ve isimler bulten metnindeki gibi. Bulten metnini degistirme, sadece uygun baslik/ozet yaz. Istatistik sayfasi ve bultenle tekrar eden kisimlarda ayni cumleyi kopyalama sorunu cikmasin diye ozet cumlelerini ozgun yaz.
+5. Gunluk adim: bundan sonra her aksam bulten gorevinin sonunda (sesler hazir olunca) o gunun bulten sayfasini ayni bicimde ekle ve yayinla. Bunu ~/isgpro altinda kalici bir betik olarak kaydet ve gunluk bulten gorevine bagla.
+6. Yayinla, /haberler ve 3 ornek sayfayi curl ile ac, 200 ve icerigi dogrula.
+7. Git: -c user.name=isgpro-ajan -c user.email=ajan@isg-pro.com. Anahtarlari yazdirma/commit etme.
+8. Telegram'a: yuklenen bulten sayfasi sayisi, video eslesen sayisi, adresler. Mesaji SADECE yayin dogrulandiktan sonra gonder (&& ile bagla). Hata olursa exit 1.
