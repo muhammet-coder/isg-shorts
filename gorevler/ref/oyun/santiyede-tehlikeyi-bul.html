@@ -148,9 +148,9 @@ $("r2").innerHTML=`<g class="bob">${worker(327,326,true)}</g>`;
 $("r3").innerHTML=worker(61,400,true)+`<g class="bob">${worker(111,495,true)}</g><path d="M103 497L88 490" stroke="#e5b087" stroke-width="5"/>`;
 $("r4").innerHTML=`<g class="wob">${worker(217,396,true)}</g>`;
 const H1=[
-[135,190,62,42,"Korkuluk eksik","İskele platformunun bir bölümünde korkuluk yok. Korkuluk tamamlanmadan platforma çıkılmamalı."],
+[135,190,62,42,"Korkuluk eksik","İskele platformunun bir bölümünde korkuluk yok. Korkuluk tamamlanmadan platforma çıkılmamalı. İskelede yeşil etiket olmalı; yeşil etiket iskelenin kontrol edildiğini ve kullanıma uygun olduğunu gösterir. Etiketsiz veya kırmızı etiketli iskeleye çıkılmaz."],
 [233,172,66,262,"Askıdaki yük altında çalışan","Asılı yükün altında durulmaz. Yükün geçiş alanı kapatılmalı."],
-[292,368,32,70,"Baretsiz işçi","Şantiye sahasında baret takılmadan bulunulmaz."],
+[292,368,32,70,"Baretsiz işçi","Şantiye sahasında baret takılmadan bulunulmaz. Baret TS EN 397 standardına uygun olmalı; yalnızca baret takmak yetmez."],
 [183,426,180,92,"İş makinesine yakın işçi","İş makinesinin 25 metre yakınına girilmez. Gerekirse makinenin çalışma alanı emniyet şeridiyle kapatılır ve işçilerin girmesi yasaklanır."],
 [6,472,112,66,"Su içinde elektrik kablosu","Enerji kesilmeli, kablo sudan uzak ve korunmuş güzergâha alınmalı. Pano kaçak akım korumalı olmalı."],
 [122,520,70,32,"Şaft boşluğu","Şaft boşluğunun üzeri kırılmaz malzemeyle kapatılmalı, etrafına güvenlik şeridi çekilmelidir."],
@@ -158,12 +158,12 @@ const H1=[
 H1[1].push(219);H1[3].push(455,197);
 const H2=[
 [188,128,66,52,"Çatı kenarında korkuluk eksik","Kenarda boşluk bırakılmaz. Korkuluk ara ve topuk korumasıyla birlikte tamamlanmadan çalışma yapılmamalı."],
-[132,116,52,62,"Kemer takılı ama bağlı değil","Kancası boşta duran emniyet kemeri korumaz. Bağlantı, sağlam bir ankraj noktasına veya yaşam hattına yapılmalı."],
+[132,116,52,62,"Kemer takılı ama bağlı değil","Kancası boşta duran emniyet kemeri korumaz. Kanca sağlam bir ankraj noktasına veya yatay yaşam hattına bağlanır. Ankraj noktası kullanılmadan önce kontrol edilir."],
 [298,308,60,82,"Kırılgan ışıklık üzerinde çalışma","Işıklığın üzerine basılmaz. Korkuluk, sağlam kapak veya ağ ile koruma sağlanmalı; geçiş yolu ayrılmalı."],
-[302,236,50,30,"Platformda eksik kalas","Çalışma platformu boşluksuz döşenmeli ve kalaslar sabitlenmeli."],
-[360,222,40,52,"Düşebilecek malzeme","Malzeme platform kenarına bırakılmaz. Topuk levhası takılmalı, alt bölgeye giriş kapatılmalı."],
-[28,382,104,156,"Üzerinde adam varken iskele itiliyor","Seyyar iskele üzerinde kişi varken hareket ettirilmez. Çalışırken tekerlekler kilitli olmalı."],
-[190,370,52,154,"Merdivenin tepesinde çalışma","A tipi merdivenin en üst basamağına çıkılmaz. İş için uygun platform kullanılmalı."]];
+[302,236,50,30,"Platformda eksik kalas","Çalışma platformu boşluksuz döşenmeli ve kalaslar sabitlenmeli. İskelede yeşil etiket olmalı; yeşil etiket iskelenin kontrol edildiğini ve kullanıma uygun olduğunu gösterir. Etiketsiz veya kırmızı etiketli iskeleye çıkılmaz."],
+[360,222,40,52,"Düşebilecek malzeme","Malzeme platform kenarına bırakılmaz. Topuk levhası takılmalı, alt bölgeye giriş kapatılmalı. İskeleye yeşil etiket olmadan çıkılmaz."],
+[28,382,104,156,"Üzerinde adam varken iskele itiliyor","Seyyar iskele üzerinde kişi varken hareket ettirilmez. Çalışırken tekerlekler kilitli olmalı. İskelede yeşil etiket olmalı; yeşil etiket iskelenin kontrol edildiğini ve kullanıma uygun olduğunu gösterir. Etiketsiz veya kırmızı etiketli iskeleye çıkılmaz."],
+[190,370,52,154,"Merdivenin tepesinde çalışma","A tipi merdivenin en üst basamağına çıkılmaz. İş için uygun platform kullanılmalı. Sahada A tipi merdiven genellikle kullandırılmaz; çünkü korkuluğu yoktur. Yüksekte çalışma korkuluklu platform veya iskelede yapılır."]];
 $("k1").innerHTML=`<g class="bob">${worker(112,456,true)}</g>`+`<g transform="rotate(-24 285 340)">${worker(285,340,true)}</g><path d="M290 336L300 304" stroke="#e5b087" stroke-width="5"/>`;
 $("k2").innerHTML=worker(196,500,true);
 $("e1").innerHTML=worker(250,232,true);
