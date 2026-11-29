@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Şantiyede Tehlikeyi Bul</title>
+<style>
+body{margin:0;background:#17212b;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+main{max-width:520px;margin:auto;padding:8px}
+h1{font-size:20px;margin:6px;color:#ffc933}
+#bar{display:flex;justify-content:space-between;font-size:15px;padding:4px 6px}
+svg{width:100%;height:auto;border-radius:10px;touch-action:manipulation;display:block}
+#msg a{color:#ffc933;font-weight:700}
+#msg{min-height:96px;background:#243341;border-radius:10px;padding:10px;margin-top:8px;line-height:1.4}
+button{background:#ffc933;border:0;border-radius:8px;padding:10px 18px;font-weight:700;font-size:15px;margin:8px 4px;color:#17212b}
+.hit{fill:transparent;cursor:pointer}
+#wrap{position:relative}
+#over{position:absolute;inset:0;background:#0b121acc;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#over[hidden]{display:none}#over p{line-height:1.5}
+.swing{animation:swing 2.6s ease-in-out infinite alternate;transform-origin:265px 68px}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.dig{animation:dig 1.4s ease-in-out infinite alternate;transform-origin:290px 465px}
+@keyframes dig{to{transform:rotate(-8deg)}}
+.rumble{animation:rumble .18s linear infinite}@keyframes rumble{50%{transform:translateY(1.5px)}}
+.bob{animation:bob .6s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(4px,-3px)}}
+.zap{animation:zap .35s steps(2) infinite}@keyframes zap{50%{opacity:.15}}
+.cloud{animation:cloud 22s linear infinite}@keyframes cloud{from{transform:translateX(-90px)}to{transform:translateX(440px)}}
+.pop{animation:pop 1s ease-out forwards;font:bold 20px system-ui;paint-order:stroke;stroke:#000;stroke-width:3px;pointer-events:none}
+@keyframes pop{to{transform:translateY(-45px);opacity:0}}
+.conf{animation:fall 1.8s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(600px)}}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.drop{animation:drop 1.8s ease-in infinite}@keyframes drop{to{transform:translateY(190px);opacity:0}}
+.wob{animation:wob .8s ease-in-out infinite alternate;transform-origin:217px 436px}@keyframes wob{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.dangle{animation:dangle 1s ease-in-out infinite alternate}@keyframes dangle{to{transform:translateX(5px)}}
+.roll{animation:zap .35s steps(2) infinite}
+.dig2{animation:dig 1.4s ease-in-out infinite alternate;transform-origin:292px 502px}
+.sway{animation:sway 2s ease-in-out infinite alternate;transform-origin:252px 232px}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(3deg)}}
+.smoke{animation:smoke 1.5s ease-out infinite}@keyframes smoke{to{transform:translateY(-18px);opacity:0}}
+.drop2{animation:drop2 1.3s ease-in infinite}@keyframes drop2{to{transform:translate(18px,120px);opacity:0}}
+#over button{display:block;width:240px;margin:5px}
+.low{color:#ff5b5b;font-weight:700}
+footer{font-size:12px;opacity:.7;padding:6px}
+</style></head><body><main>
+<h1>🦺 Şantiyede Tehlikeyi Bul</h1>
+<div id="bar"><span id="found"></span><span id="wrong"></span><span id="time"></span></div>
+<div id="wrap"><svg id="s" viewBox="0 0 400 560">
+<rect width="400" height="560" fill="#a9d8f0"/><g class="cloud" fill="#fff" opacity=".85"><ellipse cx="30" cy="100" rx="34" ry="13"/><ellipse cx="45" cy="90" rx="20" ry="13"/></g>
+<rect y="430" width="400" height="130" fill="#b99a6b"/>
+<g id="lv0">
+<!-- bina ve iskele -->
+<rect x="14" y="150" width="90" height="280" fill="#9aa0a6"/>
+<g fill="#4d5962"><rect x="28" y="175" width="25" height="35"/><rect x="66" y="175" width="25" height="35"/><rect x="28" y="255" width="25" height="35"/><rect x="66" y="255" width="25" height="35"/><rect x="28" y="335" width="25" height="35"/><rect x="66" y="335" width="25" height="35"/></g>
+<g stroke="#5b4636" stroke-width="5" fill="none"><path d="M108 190V430M195 230V430"/><path d="M104 230H200M104 330H200" stroke-width="8"/><path d="M108 330L195 230M108 430L195 330" stroke-width="2"/></g>
+<path d="M108 195H135M108 212H135M135 195V230" stroke="#e8590c" stroke-width="4"/>
+<path d="M108 295H195M108 312H195M150 295V330M195 295V330" stroke="#e8590c" stroke-width="4"/>
+<!-- vinç -->
+<g stroke="#e0a100" stroke-width="7" fill="none"><path d="M375 430V55"/><path d="M395 65H220"/></g><g class="swing"><path d="M265 68V185M245 205L265 185L285 205" stroke="#222" stroke-width="2" fill="none"/>
+<rect x="238" y="205" width="54" height="28" fill="#a33b2b"/><path d="M238 214H292M238 224H292" stroke="#6d2319"/></g>
+<g id="w1"></g>
+<!-- ekskavatör -->
+<g class="rumble"><rect x="262" y="492" width="100" height="22" rx="11" fill="#333"/><rect x="285" y="455" width="68" height="38" fill="#f2b300"/><rect x="318" y="432" width="32" height="30" fill="#f2b300"/><rect x="323" y="437" width="21" height="18" fill="#bfe3f5"/><g class="dig"><path d="M290 465L250 425L222 475" stroke="#f2b300" stroke-width="10" fill="none"/><path d="M210 470H234L226 494H212Z" fill="#555"/></g></g>
+<!-- su ve kablo -->
+<ellipse cx="65" cy="520" rx="52" ry="15" fill="#4a90c2"/><path d="M5 470Q40 478 38 505T80 520T118 505" stroke="#111" stroke-width="4" fill="none"/><path class="zap" d="M62 497l-8 14h7l-5 13l16-18h-8l6-9z" fill="#ffe600"/>
+<!-- açık boşluk -->
+<ellipse cx="157" cy="535" rx="34" ry="13" fill="#2a1d10"/>
+<!-- kırık merdiven -->
+<g stroke="#8a5a2b" stroke-width="4"><path d="M203 430L218 335M228 430L243 335"/><path d="M206 413H231M208 398H220M214 364H239M217 345H242"/></g>
+<!-- tabela ve söndürücü (güvenli) -->
+<path d="M356 360V430" stroke="#555" stroke-width="4"/><rect x="326" y="335" width="60" height="38" fill="#1c63b7"/><text x="356" y="351" font-size="10" fill="#fff" text-anchor="middle">BARET</text><text x="356" y="365" font-size="10" fill="#fff" text-anchor="middle">TAKINIZ</text>
+<rect x="121" y="446" width="12" height="28" rx="4" fill="#d62828"/><path d="M127 446v-6h8" stroke="#222" stroke-width="3" fill="none"/>
+<g id="w2"></g></g>
+<g id="lv1" display="none">
+<!-- beton yapı ve çatı -->
+<rect x="14" y="170" width="232" height="300" fill="#a7adb3"/>
+<g fill="#4d5962"><path d="M35 205h35v42H35zM105 205h35v42h-35zM175 205h35v42h-35zM35 285h35v42H35zM105 285h35v42h-35zM175 285h35v42h-35zM175 365h35v42h-35z"/></g>
+<rect x="8" y="170" width="246" height="10" fill="#6c737a"/>
+<!-- sağlam korkuluk: sağ uçta eksik -->
+<path d="M12 170V135M50 170V135M90 170V135M130 170V135M185 170V135M12 137H185M12 153H185M12 167H185" stroke="#e8590c" stroke-width="3" fill="none"/>
+<path d="M12 120H100" stroke="#0a8f3c" stroke-width="3"/>
+<g id="r1"></g>
+<!-- ek bina ve ışıklık -->
+<rect x="266" y="392" width="126" height="78" fill="#c9b8a6"/><rect x="262" y="388" width="134" height="9" fill="#6c737a"/>
+<!-- iskele: platformda eksik kalas -->
+<path d="M270 175V388M390 175V388M270 388L390 290M270 290L390 388" stroke="#5b4636" stroke-width="4" fill="none"/>
+<path d="M264 252H306M348 252H396" stroke="#8a5a2b" stroke-width="9"/>
+<path d="M270 220H306M348 220H390" stroke="#e8590c" stroke-width="3"/>
+<g fill="#b5462f" stroke="#6d2319"><path d="M368 240h20v8h-20zM372 232h20v8h-20z"/><path class="drop" d="M380 258h18v9h-18z"/></g>
+<path d="M306 388l8-26h34l8 26z" fill="#bfe8f7" stroke="#446" stroke-width="2" opacity=".95"/><path d="M322 366l9 8-7 5 12 9M331 374l11-4" stroke="#233" stroke-width="2" fill="none"/>
+<g id="r2"></g>
+<!-- tekerlekli seyyar iskele -->
+<path d="M36 440V522M86 440V522M36 522L86 470M36 470L86 522M30 440H92" stroke="#59636d" stroke-width="4" fill="none"/><circle cx="36" cy="529" r="7" fill="#222"/><circle cx="86" cy="529" r="7" fill="#222"/>
+<g class="roll"><path d="M122 512h-20M132 524h-22" stroke="#fff" stroke-width="3"/></g>
+<g id="r3"></g>
+<!-- A tipi merdiven -->
+<path d="M194 522L214 436H220L240 522M200 498H234M205 476H229M209 456H225" stroke="#8a5a2b" stroke-width="4" fill="none"/>
+<g id="r4"></g>
+<path d="M356 515V545" stroke="#555" stroke-width="4"/><rect x="316" y="486" width="80" height="34" fill="#1c63b7"/><text x="356" y="500" font-size="7.5" fill="#fff" text-anchor="middle">YÜKSEKTE ÇALIŞMA</text><text x="356" y="513" font-size="7.5" fill="#fff" text-anchor="middle">DİKKAT</text>
+</g>
+<g id="lv2" display="none">
+<!-- kazı kesiti -->
+<rect y="250" width="400" height="310" fill="#b99a6b"/>
+<path d="M70 300H300V500H70Z" fill="#6f4e2f"/><path d="M70 500H300" stroke="#432d18" stroke-width="6"/>
+<path d="M70 330l12 20-9 24 11 30" stroke="#2f1e0e" stroke-width="3" fill="none"/>
+<!-- sağlam bariyer solda, sağda yok -->
+<path d="M8 300V265M38 300V265M68 300V265M8 268H68M8 284H68" stroke="#e8590c" stroke-width="4" fill="none"/>
+<!-- hafriyat yığını kazı kenarında -->
+<path d="M96 300Q125 232 158 300Z" fill="#8a6239" stroke="#5a3d20"/><circle class="drop2" cx="150" cy="296" r="6" fill="#8a6239"/>
+<!-- kamyon takozsuz kenarda -->
+<g class="rumble"><rect x="305" y="248" width="62" height="30" fill="#2f6fb0"/><path d="M305 252l-8 26h8z" fill="#2f6fb0"/><rect x="367" y="236" width="28" height="42" fill="#1c4d80"/><rect x="372" y="242" width="18" height="15" fill="#bfe3f5"/><circle cx="312" cy="288" r="12" fill="#222"/><circle cx="378" cy="288" r="12" fill="#222"/></g>
+<!-- boru hattı -->
+<path d="M70 478H150" stroke="#f2c200" stroke-width="13"/><path class="zap" d="M150 466l14-8M152 478h20M150 490l14 8" stroke="#fff" stroke-width="3"/>
+<g id="k1"></g>
+<!-- ekskavatör ve yakınındaki işçi -->
+<g class="rumble"><rect x="262" y="528" width="104" height="22" rx="11" fill="#333"/><rect x="288" y="492" width="68" height="38" fill="#f2b300"/><rect x="322" y="468" width="32" height="30" fill="#f2b300"/><g class="dig2"><path d="M292 502L252 458L222 505" stroke="#f2b300" stroke-width="10" fill="none"/><path d="M210 500H234L226 524H212Z" fill="#555"/></g></g>
+<g id="k2"></g>
+<path d="M30 400V448" stroke="#555" stroke-width="4"/><rect x="4" y="372" width="54" height="34" fill="#c62828"/><text x="31" y="386" font-size="9" fill="#fff" text-anchor="middle">DİKKAT</text><text x="31" y="399" font-size="9" fill="#fff" text-anchor="middle">KAZI VAR</text>
+</g>
+<g id="lv3" display="none">
+<rect width="400" height="560" fill="#cfd6dc"/><rect y="440" width="400" height="120" fill="#8d9096"/>
+<!-- havai hat ve uzun metal boru -->
+<path d="M0 62Q200 90 400 62M0 78Q200 106 400 78" stroke="#222" stroke-width="2" fill="none"/>
+<g class="sway"><path d="M252 232L372 96" stroke="#6b7785" stroke-width="7"/></g><g id="e1"></g>
+<path d="M136 276H292" stroke="#6c737a" stroke-width="9"/><path d="M142 280V440M286 280V440" stroke="#6c737a" stroke-width="4"/>
+<!-- açık pano -->
+<rect x="22" y="150" width="62" height="86" fill="#7d8791" stroke="#333" stroke-width="3"/><path d="M84 150l30 12v84l-30-10z" fill="#9aa4ae" stroke="#333" stroke-width="2"/><path d="M32 166h42M32 190h42M32 214h42" stroke="#222" stroke-width="3"/><path d="M38 166q10 14 0 24M56 190q14 10 6 24" stroke="#d62828" stroke-width="3" fill="none"/><path class="zap" d="M66 170l-9 15h8l-6 14l18-19h-9l7-10z" fill="#ffe600"/>
+<!-- enerji altında müdahale -->
+<rect x="148" y="176" width="46" height="62" fill="#5f6b76" stroke="#333" stroke-width="3"/><path d="M156 192h30M156 210h30" stroke="#111" stroke-width="3"/><circle class="zap" cx="190" cy="206" r="5" fill="#ffe600"/><g id="e2"></g>
+<!-- zincirleme çoklu priz -->
+<g fill="#fff" stroke="#333" stroke-width="2"><rect x="24" y="330" width="58" height="16" rx="4"/><rect x="62" y="356" width="58" height="16" rx="4"/><rect x="30" y="384" width="58" height="16" rx="4"/></g><path d="M76 340q22 4 -6 22M110 366q10 14 -68 22M34 338q-20 20 2 30M40 384v-30M54 384q-4 -20 20 -38" stroke="#222" stroke-width="3" fill="none"/><path class="smoke" d="M92 322q-10-10 0-20t0-20" stroke="#555" stroke-width="4" fill="none"/>
+<!-- fişsiz çıplak uçlar -->
+<rect x="168" y="330" width="40" height="46" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="180" cy="352" r="4"/><circle cx="196" cy="352" r="4"/><path d="M180 352q-4 40 14 58M196 352q10 30 -2 58" stroke="#c47b2b" stroke-width="2.5" fill="none"/><path d="M194 410q4 20 -30 30" stroke="#222" stroke-width="5" fill="none"/>
+<!-- hasarlı ekli kablo -->
+<path d="M8 520Q60 480 100 515T196 508" stroke="#e8590c" stroke-width="6" fill="none"/><rect x="86" y="500" width="30" height="13" fill="#111" transform="rotate(18 101 506)"/><path d="M122 520l8-14M130 522l10-10" stroke="#c47b2b" stroke-width="3"/><path class="zap" d="M134 488l-7 12h6l-4 11l14-15h-7l5-8z" fill="#ffe600"/>
+<!-- ıslak zeminde el aleti -->
+<ellipse cx="305" cy="505" rx="68" ry="16" fill="#4a90c2"/><g id="e3"></g>
+<rect x="316" y="300" width="72" height="36" fill="#ffd200" stroke="#111" stroke-width="2"/><text x="352" y="315" font-size="10" fill="#111" text-anchor="middle">DİKKAT</text><text x="352" y="328" font-size="10" fill="#111" text-anchor="middle">ELEKTRİK</text>
+<rect x="372" y="390" width="14" height="42" rx="5" fill="#d62828"/>
+</g>
+<g id="marks"></g>
+</svg><div id="over"></div></div>
+<div id="msg" aria-live="polite"></div>
+<button id="hint">💡 İpucu</button><button id="again">☰ Bölümler</button><button id="snd">🔊 Ses açık</button>
+<footer>Deneme sürümü 4 · isg-pro.com</footer></main>
+<script>
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+function worker(x,y,helmet){return `<g transform="translate(${x} ${y})"><path d="M-6 20L-9 40M6 20L9 40" stroke="#24364b" stroke-width="6"/><rect x="-10" y="-3" width="20" height="25" rx="4" fill="#ff7a00"/><path d="M-10 10H10" stroke="#e9ff70" stroke-width="3"/><circle cy="-12" r="8" fill="#e5b087"/>${helmet?'<path d="M-10 -14a10 10 0 0 1 20 0z" fill="#fff" stroke="#333"/>':'<path d="M-8 -15q8 -10 16 0" fill="#3b2314"/>'}</g>`}
+$("w1").innerHTML=worker(265,390,true);
+$("w2").innerHTML=worker(308,392,false)+worker(197,448,true)+`<g class="bob">${worker(48,392,true)}</g>`;
+const harness='<path d="M-9 -2L7 20M9 -2L-7 20M-10 18H10" stroke="#14213d" stroke-width="3"/>';
+const rig=(x,y,end)=>worker(x,y,true)+`<g transform="translate(${x} ${y})">${harness}${end}</g>`;
+$("r1").innerHTML=rig(58,130,'<path d="M-4 2L-20 -10" stroke="#0a8f3c" stroke-width="3"/>')+rig(152,130,'<path class="dangle" d="M8 6q16 10 10 28" stroke="#d62828" stroke-width="3" fill="none"/><circle class="dangle" cx="18" cy="36" r="4" fill="none" stroke="#d62828" stroke-width="3"/>');
+$("r2").innerHTML=`<g class="bob">${worker(327,326,true)}</g>`;
+$("r3").innerHTML=worker(61,400,true)+`<g class="bob">${worker(111,495,true)}</g><path d="M103 497L88 490" stroke="#e5b087" stroke-width="5"/>`;
+$("r4").innerHTML=`<g class="wob">${worker(217,396,true)}</g>`;
+const H1=[
+[135,190,62,42,"Korkuluk eksik","İskele platformunun bir bölümünde korkuluk yok. Korkuluk tamamlanmadan platforma çıkılmamalı."],
+[233,172,66,262,"Askıdaki yük altında çalışan","Asılı yükün altında durulmaz. Yükün geçiş alanı kapatılmalı."],
+[292,368,32,70,"Baretsiz işçi","Şantiye sahasında baret takılmadan bulunulmaz."],
+[183,426,180,92,"İş makinesine yakın işçi","İş makinesinin 25 metre yakınına girilmez. Gerekirse makinenin çalışma alanı emniyet şeridiyle kapatılır ve işçilerin girmesi yasaklanır."],
+[6,472,112,66,"Su içinde elektrik kablosu","Enerji kesilmeli, kablo sudan uzak ve korunmuş güzergâha alınmalı. Pano kaçak akım korumalı olmalı."],
+[122,520,70,32,"Açık boşluk","Boşluk sağlam ve sabitlenmiş kapakla kapatılmalı ya da korkulukla çevrilip işaretlenmeli."],
+[200,336,31,89,"Kırık merdiven","Basamağı eksik merdiven kullanılmaz; kullanımdan kaldırılır."]];
+H1[1].push(219);H1[3].push(455,197);
+const H2=[
+[188,128,66,52,"Çatı kenarında korkuluk eksik","Kenarda boşluk bırakılmaz. Korkuluk ara ve topuk korumasıyla birlikte tamamlanmadan çalışma yapılmamalı."],
+[132,116,52,62,"Kemer takılı ama bağlı değil","Kancası boşta duran emniyet kemeri korumaz. Bağlantı, sağlam bir ankraj noktasına veya yaşam hattına yapılmalı."],
+[298,308,60,82,"Kırılgan ışıklık üzerinde çalışma","Işıklığın üzerine basılmaz. Korkuluk, sağlam kapak veya ağ ile koruma sağlanmalı; geçiş yolu ayrılmalı."],
+[302,236,50,30,"Platformda eksik kalas","Çalışma platformu boşluksuz döşenmeli ve kalaslar sabitlenmeli."],
+[360,222,40,52,"Düşebilecek malzeme","Malzeme platform kenarına bırakılmaz. Topuk levhası takılmalı, alt bölgeye giriş kapatılmalı."],
+[28,382,104,156,"Üzerinde adam varken iskele itiliyor","Seyyar iskele üzerinde kişi varken hareket ettirilmez. Çalışırken tekerlekler kilitli olmalı."],
+[190,370,52,154,"Merdivenin tepesinde çalışma","A tipi merdivenin en üst basamağına çıkılmaz. İş için uygun platform kullanılmalı."]];
+$("k1").innerHTML=`<g class="bob">${worker(112,456,true)}</g>`+`<g transform="rotate(-24 285 340)">${worker(285,340,true)}</g><path d="M290 336L300 304" stroke="#e5b087" stroke-width="5"/>`;
+$("k2").innerHTML=worker(196,500,true);
+$("e1").innerHTML=worker(250,232,true);
+$("e2").innerHTML=`<g class="bob">${worker(214,230,true)}</g><path d="M205 234L188 208" stroke="#e5b087" stroke-width="5"/>`;
+$("e3").innerHTML=worker(300,460,true)+'<g class="rumble"><rect x="311" y="463" width="30" height="13" rx="3" fill="#1d7a46"/><path d="M341 470h14" stroke="#333" stroke-width="4"/><path d="M318 476q-6 24 40 28" stroke="#111" stroke-width="3" fill="none"/></g>';
+const H3=[
+[300,226,98,76,"Takozsuz kamyon kazı kenarında","Araçlar kazı kenarına kontrolsüz yanaştırılmaz. Güvenli mesafe belirlenmeli, bariyer veya durdurucu takoz konulmalı."],
+[198,266,66,36,"Kazı kenarında bariyer yok","Kazının çevresi korkuluk veya bariyerle kapatılmalı ve uyarı levhası konulmalı."],
+[96,244,64,58,"Hafriyat kazı kenarına yığılmış","Kazıdan çıkan toprak ve malzeme kenara yığılmaz. Yük ve göçük riski nedeniyle kenardan uzakta depolanmalı."],
+[84,430,58,68,"İksasız kazıda çalışma","Göçük riskine karşı zemine uygun iksa veya şev yapılmadan kazıya girilmez."],
+[264,306,48,76,"Merdivensiz iniş çıkış","Kazı kenarından tırmanılmaz. Sağlam ve güvenli bir merdiven veya iniş yolu sağlanmalı."],
+[144,452,34,44,"Yeraltı hattına zarar","Kazıdan önce yeraltı hatları tespit edilip işaretlenmeli. Hasarda iş durdurulur, alan boşaltılır ve ilgili kurum aranır."],
+[180,484,190,72,"İş makinesine yakın işçi","İş makinesinin 25 metre yakınına girilmez. Gerekirse makinenin çalışma alanı emniyet şeridiyle kapatılır ve işçilerin girmesi yasaklanır."]];
+const H4=[
+[250,64,134,120,"Havai hatta yakın uzun metal malzeme","Enerji hatlarının yakınında uzun metal malzeme taşınmaz. Hatlar belirlenmeli, enerji kestirilmeli veya güvenli mesafe sağlanmalı."],
+[20,146,98,102,"Pano kapağı açık","Elektrik panosu kapalı ve kilitli tutulmalı. Yalnızca yetkili elektrikçi müdahale etmeli."],
+[146,174,80,98,"Enerji altında müdahale","Çalışmadan önce enerji kesilmeli, kilitleme ve etiketleme yapılmalı, gerilim olmadığı kontrol edilmeli."],
+[20,300,108,106,"Zincirleme çoklu priz","Çoklu prizler birbirine takılmaz. Aşırı yük yangına yol açabilir; yeterli sayıda uygun priz sağlanmalı."],
+[162,326,52,92,"Fişsiz çıplak uçlar prizde","Kablo uçları prize doğrudan sokulmaz. Sağlam ve uygun fiş kullanılmalı."],
+[8,482,170,50,"Hasarlı ve bantlı kablo","Ezilmiş, soyulmuş veya bantla eklenmiş kablo kullanımdan kaldırılmalı."],
+[272,434,100,90,"Islak zeminde elektrikli el aleti","Islak zeminde bu şekilde çalışılmaz. Zemin kurutulmalı, uygun ekipman ve kaçak akım koruması kullanılmalı."]];
+H2[5].push(415,62);H3[6].push(518,196);
+const LEVELS=[{name:"Genel Şantiye",H:H1},{name:"Yüksekte Çalışma",H:H2},{name:"Kazı Çalışmaları",H:H3},{name:"Elektrik",H:H4}];
+let H=H1,level=0;
+const SOLUTION='<br><br>📋 Belge isteme, termin takibi ve kurulum onayı için çözüm: <a href="https://isg-pro.com" target="_blank" rel="noopener">isg-pro.com</a>';
+function show(n){level=n;H=LEVELS[n].H;LEVELS.forEach((l,i)=>$("lv"+i).setAttribute("display",i==n?"inline":"none"))}
+const LIMIT=75;
+let got,bad,left,score,combo,timer,done=true,ac,master,music,step=0,muted=false;
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+function ring(x,y,c){const e=el("circle",{cx:x,cy:y,r:22,fill:"none",stroke:c,"stroke-width":4,"pointer-events":"none"});$("marks").appendChild(e);return e}
+const center=i=>[H[i][7]??H[i][0]+H[i][2]/2,H[i][6]??H[i][1]+H[i][3]/2];
+/* özgün müzik ve efektler: tarayıcıda üretilir */
+function tone(f,d,type="square",vol=.12,delay=0,to){if(!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d)}
+function audio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}ac.resume();master.gain.value=muted?0:1}catch(e){ac=null}}
+const BASS=[110,110,165,110,87,87,131,87,98,98,147,98,82,82,123,165],LEAD=[440,0,523,659,0,523,440,0,392,0,494,587,659,0,494,0];
+function beat(){const i=step++%16;tone(BASS[i],.16,"triangle",.22);if(LEAD[i])tone(LEAD[i],.12,"square",.045);if(i%4==0)tone(150,.12,"sine",.35,0,40);if(i%2)tone(6000,.025,"square",.02)}
+function playMusic(ms){clearInterval(music);music=setInterval(beat,ms)}
+function bar(){$("found").textContent=`✅ ${got.size}/${H.length}`;$("wrong").textContent=`⭐ ${score}`;$("time").textContent=`⏱ ${left} sn`;$("time").className=left<=15?"low":""}
+function pop(x,y,t,c){const e=el("text",{x,y,fill:c,"text-anchor":"middle",class:"pop"});e.textContent=t;$("marks").appendChild(e);setTimeout(()=>e.remove(),1000)}
+function confetti(){const C=["#ffc933","#ff5b5b","#3ddc84","#4dabf7","#fff"];for(let i=0;i<70;i++){const e=el("rect",{x:Math.random()*400,y:-20-Math.random()*60,width:6,height:10,fill:C[i%5],class:"conf"});e.style.animationDelay=Math.random()*.8+"s";$("marks").appendChild(e);setTimeout(()=>e.remove(),2800)}}
+function end(win){done=true;clearInterval(timer);clearInterval(music);if(win){score+=left*5;confetti();[523,659,784,1047].forEach((f,i)=>tone(f,.3,"square",.12,i*.14))}else[300,220,150].forEach((f,i)=>tone(f,.4,"sawtooth",.12,i*.25));bar();
+const miss=H.map((h,i)=>i).filter(i=>!got.has(i));miss.forEach(i=>ring(...center(i),"#d62828"));
+$("msg").innerHTML=win?$("msg").innerHTML+`<br><b>🏆 Şantiye güvende! Puan: ${score}</b><br>${bad} yanlış dokunuş · ${left} saniye kaldı`:`<b>⛔ Süre doldu! Puan: ${score}</b><br>Kaçanlar (kırmızı halka): ${miss.map(i=>H[i][4]).join(", ")}`;$("msg").innerHTML+=SOLUTION}
+function tick(){left=Math.max(0,left-1);if(left==15)playMusic(135);if(left<=10&&left>0)tone(880,.1,"square",.15);bar();if(!left)end(false)}
+function reset(){clearInterval(timer);clearInterval(music);done=true;got=new Set;bad=0;score=0;combo=0;left=LIMIT;$("marks").innerHTML="";bar();$("msg").textContent=`${H.length} tehlikeyi süre bitmeden bul.`;
+$("msg").textContent="Bir bölüm seç.";
+$("over").innerHTML=`<h1>🚨 Şantiye Alarmda!</h1><p>${LIMIT} saniyede tüm tehlikeleri bul.<br>Art arda doğru: bonus puan 🔥<br>Yanlış dokunuş: −5 saniye</p>`+LEVELS.map((l,i)=>`<button data-l="${i}">▶ ${i+1}. ${l.name}</button>`).join("");$("over").hidden=false;
+$("over").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{show(+btn.dataset.l);bar();$("msg").textContent=`${H.length} tehlikeyi süre bitmeden bul.`;$("over").hidden=true;done=false;step=0;audio();playMusic(180);timer=setInterval(tick,1000)})}
+$("s").addEventListener("click",e=>{if(done)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($("s").getScreenCTM().inverse());
+const c=H.map((h,i)=>i).filter(i=>{const[x,y,w,h]=H[i];return p.x>=x&&p.x<=x+w&&p.y>=y&&p.y<=y+h}).sort((a,b)=>H[a][2]*H[a][3]-H[b][2]*H[b][3]);
+if(!c.length){bad++;combo=0;left=Math.max(0,left-5);pop(p.x,p.y,"−5 sn","#ff5b5b");tone(140,.3,"sawtooth",.2);navigator.vibrate?.(120);$("wrap").classList.remove("shake");void $("wrap").offsetWidth;$("wrap").classList.add("shake");$("msg").textContent="Burada aranan tehlikelerden biri yok. Tekrar bak.";bar();if(!left)end(false);return}
+const i=c.find(i=>!got.has(i))??c[0],h=H[i];$("msg").innerHTML=`<b>✅ ${h[4]}</b><br>${h[5]}`;if(got.has(i))return;
+got.add(i);combo++;const pts=100*combo;score+=pts;ring(...center(i),"#0a8f3c");pop(...center(i),`+${pts}${combo>1?" 🔥x"+combo:""}`,"#ffe600");tone(660,.1);tone(990,.18,"square",.12,.09);bar();if(got.size==H.length)end(true)});
+$("hint").onclick=()=>{if(done)return;const i=H.findIndex((h,i)=>!got.has(i));combo=0;left=Math.max(1,left-3);bar();const r=ring(...center(i),"#ffc933");setTimeout(()=>r.remove(),1200)};
+$("again").onclick=reset;
+$("snd").onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$("snd").textContent=muted?"🔇 Ses kapalı":"🔊 Ses açık"};
+document.addEventListener("visibilitychange",()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+reset();
+</script></body></html>
