@@ -1,0 +1,7 @@
+1|Şantiyede sıradan bir gün. Kule vinç, malzeme kovasını kaldırmaya hazırlanıyor.
+2|Kalfa, kovayı yalnızca iki noktadan bağlıyor.
+3|Yük havalanınca, ağırlık merkezi hangi taraftaysa kova o yana yatıyor. Malzemeler kaymaya başlıyor.
+4|Tuğlalar, aşağıda çalışan işçinin hemen yanına düşüyor.
+5|İş güvenliği uzmanı hemen müdahale ediyor. Dur! Kova dört noktadan bağlanır.
+6|Dört noktadan bağlanan kova dengede kalıyor. Malzeme yerinde, yük güvende.
+7|Sahada hayır deme hakkın var. Tehlikeyi görürsen işi durdur. i se ge pro nokta kom.
