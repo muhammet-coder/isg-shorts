@@ -1,6 +1,7 @@
 name: ses-uret
 on:
   push:
+    branches: [main]
     paths: ['ses-istekleri/**']
   workflow_dispatch:
 permissions:
@@ -16,22 +17,34 @@ jobs:
       - name: Sesleri uret
         run: |
           set -e
+          mkdir -p cikti
           for f in ses-istekleri/*.txt; do
             [ -f "$f" ] || continue
             ad=$(basename "$f" .txt)
+            voice="tr-TR-AhmetNeural"; pitch="+0Hz"; rate="+0%"
             mkdir -p "cikti/$ad"
-            while IFS='|' read -r no metin; do
-              [ -z "$no" ] && continue
-              edge-tts --voice tr-TR-AhmetNeural --pitch=-5Hz --text "$metin" --write-media "cikti/$ad/h$no.mp3"
+            while IFS= read -r line; do
+              [ -z "$line" ] && continue
+              case "$line" in
+                '!'*) for kv in $(echo "${line#!}" | tr ';' ' '); do
+                        case "$kv" in ses=*) voice="${kv#ses=}";; pitch=*) pitch="${kv#pitch=}";; rate=*) rate="${kv#rate=}";; esac
+                      done; continue;;
+              esac
+              no="${line%%|*}"; metin="${line#*|}"
+              edge-tts --voice "$voice" --pitch="$pitch" --rate="$rate" --text "$metin" --write-media "cikti/$ad/h$no.mp3"
+              ffprobe -v error -show_entries format=duration -of csv=p=0 "cikti/$ad/h$no.mp3" | sed "s/^/$no|/" >> "cikti/$ad/sureler.txt"
             done < "$f"
           done
-      - name: Sonucu sesler dalina yaz
+      - name: Sonucu sesler dalina ekle
         run: |
           git config user.name isgpro-ajan
           git config user.email ajan@isg-pro.com
-          git checkout --orphan sesler-tmp
-          git rm -rf . >/dev/null 2>&1 || true
-          git checkout "$GITHUB_SHA" -- cikti 2>/dev/null || true
-          git add -f cikti
-          git commit -qm "sesler: ${GITHUB_SHA::7}"
-          git push -f origin HEAD:refs/heads/sesler
+          cp -r cikti /tmp/cikti
+          if git ls-remote --exit-code origin sesler >/dev/null 2>&1; then
+            git fetch -q origin sesler && git checkout -q -f -B sesler origin/sesler
+          else
+            git checkout -q --orphan sesler && git rm -rf -q . 
+          fi
+          mkdir -p cikti && cp -r /tmp/cikti/. cikti/
+          git add -f cikti && git commit -qm "sesler: ${GITHUB_SHA::7}" || true
+          git push -q origin HEAD:refs/heads/sesler
