@@ -1,0 +1,61 @@
+name: site-kontrol
+on:
+  schedule:
+    - cron: '0 5,15 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/site-kontrol.yml']
+permissions:
+  contents: write
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sayfalari kontrol et
+        id: k
+        run: |
+          mkdir -p rapor
+          R=rapor/son.md
+          echo "# Site kontrol $(date -u +%F' '%H:%M) UTC" > $R
+          echo "" >> $R
+          echo "| Adres | Kod | sn | Boyut |" >> $R
+          echo "|---|---|---|---|" >> $R
+          BAD=0
+          for p in "" rehber haberler videolar oyun forum sitemap.xml robots.txt \
+            rehber/msds-rehber santiye-giris mutfak-yemekhane gecici-gorevlendirme is-kazasi-bildirimi cephe-iskelesi risk-degerlendirmesi; do
+            u="https://isg-pro.com/$p"
+            o=$(curl -sL -o /tmp/b -m 20 -w "%{http_code} %{time_total} %{size_download}" "$u" || echo "000 0 0")
+            set -- $o
+            echo "| /$p | $1 | $2 | $3 |" >> $R
+            if [ "$1" != "200" ]; then BAD=$((BAD+1)); fi
+          done
+          # www ve http yonlendirme
+          w=$(curl -s -o /dev/null -m 15 -w "%{http_code} %{redirect_url}" https://www.isg-pro.com/ || true)
+          h=$(curl -s -o /dev/null -m 15 -w "%{http_code} %{redirect_url}" http://isg-pro.com/ || true)
+          echo "" >> $R
+          echo "- www: $w" >> $R
+          echo "- http: $h" >> $R
+          # sitemap url sayisi
+          n=$(curl -sL -m 20 https://isg-pro.com/sitemap.xml | grep -o '<loc>' | wc -l)
+          echo "- sitemap adres sayisi: $n" >> $R
+          echo "- Hatali sayfa: $BAD" >> $R
+          echo "bad=$BAD" >> $GITHUB_OUTPUT
+          cat $R
+      - name: Raporu kontrol dalina yaz
+        run: |
+          git config user.name isgpro-ajan; git config user.email ajan@isg-pro.com
+          cp rapor/son.md /tmp/son.md
+          git fetch origin kontrol 2>/dev/null && git checkout -B kontrol origin/kontrol || git checkout --orphan kontrol
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/son.md son.md
+          cp /tmp/son.md "rapor-$(date -u +%F-%H).md"
+          git add -A; git commit -qm "site kontrol" ; git push -q origin kontrol
+      - name: Sorun varsa Telegram
+        if: steps.k.outputs.bad != '0'
+        env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          C: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$T" ] && [ -n "$C" ]; then curl -s -m 15 "https://api.telegram.org/bot$T/sendMessage" --data-urlencode "chat_id=$C" --data-urlencode "text=isg-pro.com kontrolunde hatali sayfa var (${{ steps.k.outputs.bad }}). Rapor: kontrol dalinda son.md" >/dev/null; fi
