@@ -22,12 +22,11 @@ jobs:
           echo "| Adres | Kod | sn | Boyut |" >> $R
           echo "|---|---|---|---|" >> $R
           BAD=0
-          for p in "" rehber haberler videolar oyun forum sitemap.xml robots.txt \
-            rehber/msds-rehber santiye-giris mutfak-yemekhane gecici-gorevlendirme is-kazasi-bildirimi cephe-iskelesi risk-degerlendirmesi; do
-            u="https://isg-pro.com/$p"
+          curl -sL -m 20 https://isg-pro.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > /tmp/urls.txt
+          for u in https://isg-pro.com/ $(cat /tmp/urls.txt); do
             o=$(curl -sL -o /tmp/b -m 20 -w "%{http_code} %{time_total} %{size_download}" "$u" || echo "000 0 0")
             set -- $o
-            echo "| /$p | $1 | $2 | $3 |" >> $R
+            echo "| $u | $1 | $2 | $3 |" >> $R
             if [ "$1" != "200" ]; then BAD=$((BAD+1)); fi
           done
           # www ve http yonlendirme
