@@ -2,13 +2,15 @@
 
 Hazırlık: 30.11.2026. Kayıt listesi: [dns-kayitlari.md](dns-kayitlari.md). Menü adları Cloudflare/GoDaddy tarafından zaman zaman değiştirilebilir.
 
-## 0. BAŞLAMADAN ÖNCE (zorunlu): gerçek ziyaretçi IP'si
+## 0. BAŞLAMADAN ÖNCE (zorunlu): gerçek ziyaretçi IP'si — YAPILDI (30.11.2026)
+
+**Durum: YAPILDI (30.11.2026)**, commit `02fd55a`, ayrıntı: [064-sonuc.md](064-sonuc.md). (c) adımı için bu engel kalktı. Aşağıdaki "Etkisi" listesi düzeltmenin neden gerektiğini anlatır.
 
 Cloudflare araya girince uygulama herkesin IP'sini **Cloudflare IP'si** olarak görür. Etkisi:
 - Kayıt ve parola sıfırlama hız limiti farklı ziyaretçileri aynı kişi sayar; gerçek müşteriler engellenebilir.
 - Denetim izine, sözleşme onayı kayıtlarına ve PayTR'ye yanlış IP gider.
 
-**Tek dokunuş:** ajana şunu gönderin: *"Cloudflare için gerçek ziyaretçi IP düzeltmesini uygula."* Düzeltme uygulama kodunda yapılabilir (CF-Connecting-IP yalnız istek gerçekten Cloudflare IP aralığından geliyorsa kabul edilir); sunucuya girmek gerekmez. **Bu iş henüz yapılmadı.** Bitmeden (c) adımına geçmeyin.
+Uygulanan çözüm: CF-Connecting-IP yalnız istek gerçekten Cloudflare IP aralığından geliyorsa kabul edilir. Sizin yapmanız gereken bir şey yok.
 
 ## Sıra
 
