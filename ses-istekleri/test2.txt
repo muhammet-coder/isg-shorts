@@ -1,0 +1,3 @@
+!ses=tr-TR-AhmetNeural;pitch=-5Hz
+1|Actions uzerinden ikinci deneme.
+2|Ikinci cumle.
