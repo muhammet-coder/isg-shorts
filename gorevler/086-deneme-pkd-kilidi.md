@@ -1,0 +1,10 @@
+# Gorev 086: Deneme (14 gun) kullanicilarina Patlamadan Korunma Dokumani (PKD) uretimini engelle
+
+Muhammet karari: satilan icerikler (PKD) denemede ucretsiz uretilmesin. Sitenin gorunumunu, diger modulleri, odeme/lisans akisini DEGISTIRME. Once yedek al, canli dali dogrudan bozma (ayri dal: pkd-kilit); testler gecmeden canli dala alma, hata olursa geri al.
+Mevcut durum (kod okundu): public/app.html icinde PAKET.pro.mod listesinde 'PKD' var; self-servis kayit (src/server.js ~181) 14 gun Professional deneme (lisans_durum='deneme') aciyor; PKD formu ve uretimi istemci tarafinda (app.html ~887, ~1047, ~3122-3330, secPkd, pkKurulum). Denemede kalan kullanici su an PKD uretebiliyor.
+YAP:
+1) Lisans durumu 'deneme' ise (L.durum==='deneme', lisans bilgisi /api'den geliyor) PKD KILITLI olsun: menude gorunsun ama kilit simgesi + "Satin alinca acilir" etiketi; tiklaninca form acilmasin, kisa bilgi kutusu "PKD, aktif lisansta uretilir; paketinizi yukseltin" + paket sayfasina baglanti. 'aktif' lisansta (pro/ent) hicbir degisiklik olmasin.
+2) Dokuman uretimi sadece arayuzde degil MANTIKTA da engellensin: PKD olusturan fonksiyon (docPkd/Dokumani Olustur akisi, PKD secimi, "Ornek Santiye Yukle" ile PKD dahil) denemede calismasin. Ek olarak sunucuda PKD ile ilgili bir kayit/kaydet/indir API'si varsa orada da lisans_durum='deneme' ise 403 don (yoksa belirt).
+3) Ayni sablon baska "satilan" belgelere kolay uygulanabilsin: tek bir sabit liste (DENEME_KILITLI_MOD = ['PKD']) olsun, ileride baska modul eklenebilsin. Diger modullere DOKUNMA.
+4) Test: deneme firmasi ile PKD kilitli (UI + uretim), aktif pro firma ile PKD calisiyor, eski testler (npm test) onceki 8 hata disinda yeni hata uretmiyor; yeni test ekle (deneme PKD engelli, aktif acik). PageSpeed/gorunum degismesin (kilit sadece deneme + PKD'de gorunur).
+5) Sorunsuzsa canli dala al. Sonucu ciktilar kontrol/086-sonuc.md'ye yaz (degisen dosyalar, test sonuclari, geri alma komutu, baska satilan modul onerisi varsa liste) ve Telegram'a 3 satirdan uzun olmayan ozet yaz (&& ile bagla).
