@@ -9,3 +9,5 @@ YAP:
 5) Sonucu ciktilar dalina kontrol/087-sonuc.md olarak yaz (kisisel veri minimum: maskeli e-posta/telefon) ve Telegram'a 6-8 satirlik ozet gonder (&& ile bagla; anahtar yazdirma).
 
 ONCELIK (23:20): Muhammet'in asil sorusu su an AKTIF olan TEK kullanici (son 24 saatte oturumu/hareketi olan hesap; birden cok varsa en son hareketi olan). Once ONU ayri baslikla, dakika dakika kronolojiyle ver: giris saati, girdigi sayfa/modul sirasi, urettigi her belge (tur, saat), kullandigi ozellikler, hatalar, son hareketi, hala cevrimici mi. Sonra 1-5 maddelerinin geri kalani (son 5 firma) kisaca. Kimlik maskeli kalsin (ayni kullaniciyi Muhammet tanir: firma unvani TAM, e-posta maskeli).
+
+NOT (23:21): Muhammet'in kendi hesabi/test hesaplari (muhammetcelikel@gmail.com ve onun kullandigi firma/demo hesaplari, Sifre123! demo seed hesaplari) GERCEK KULLANICI DEGILDIR; "aktif kullanici" aramasinda ve sayilarda bunlari dislayip ayri satirda "Muhammet/test hesaplari" diye goster. Aktif gercek kullanici yoksa bunu acikca yaz.
