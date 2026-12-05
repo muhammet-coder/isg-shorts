@@ -7,3 +7,5 @@ YAP:
 3) Su an acik/son 24 saatte aktif olan oturum var mi, son 24 saat ve son 7 gundeki toplam yeni kayit ve belge ureten kullanici sayisi.
 4) Uyari: ayni kisi/IP/e-posta ile birden cok deneme acilmis mi (esleme), bot/suistimal supheli kayit var mi.
 5) Sonucu ciktilar dalina kontrol/087-sonuc.md olarak yaz (kisisel veri minimum: maskeli e-posta/telefon) ve Telegram'a 6-8 satirlik ozet gonder (&& ile bagla; anahtar yazdirma).
+
+ONCELIK (23:20): Muhammet'in asil sorusu su an AKTIF olan TEK kullanici (son 24 saatte oturumu/hareketi olan hesap; birden cok varsa en son hareketi olan). Once ONU ayri baslikla, dakika dakika kronolojiyle ver: giris saati, girdigi sayfa/modul sirasi, urettigi her belge (tur, saat), kullandigi ozellikler, hatalar, son hareketi, hala cevrimici mi. Sonra 1-5 maddelerinin geri kalani (son 5 firma) kisaca. Kimlik maskeli kalsin (ayni kullaniciyi Muhammet tanir: firma unvani TAM, e-posta maskeli).
