@@ -10,3 +10,5 @@ YAP:
 5) Sorunsuzsa canli dala al. Sonucu ciktilar kontrol/086-sonuc.md'ye yaz (degisen dosyalar, testler, geri alma komutu, kapsam disi kalan cikti yollari varsa liste) ve Telegram'a 3 satirdan uzun olmayan ozet yaz (&& ile bagla).
 
 MUHAMMET ONAYI (23:01): Deneme kullanicisi TUM evrak ciktilarinda (her belge turu, her cikti yolu: yazdir, PDF, indir, Word/Excel/HTML disa aktarim, toplu/kayitli cikti, toplu "yillik" paket dahil) bandi ve filigrani ZORUNLU tasimali. Hicbir cikti yolu atlanmasin; tum cikti yollarini tek tek say ve sonuc dosyasina listele. Sunucu tarafinda uretilen/indirilen her dosyaya da ayni bant+filigran eklensin.
+
+EK (23:02): Is bitince, deneme hesabiyla uretilmis ORNEK cikti goruntulerini (en az: risk degerlendirmesi, acil durum plani, PKD; band+capraz filigran gorunsun) PNG olarak ciktilar dalina kontrol/086-ornek-*.png diye push et ve Telegram'a gonder (bot sendPhoto/sendDocument ile; anahtar yazdirma). Telegram mesajinda kisa ozetle birlikte.
