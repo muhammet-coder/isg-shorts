@@ -8,3 +8,5 @@ YAP:
 3) Denemede kullaniciya kisa bilgi: "Deneme surumunde ciktilar ORNEKTIR; satin alinca gecerli belge olur" (paket karti/belge ekraninda, gorunumu bozmadan).
 4) Test: deneme firmasi -> tum belge turlerinde bant+filigran var, kutu kilitli; aktif pro firmasi -> yok. npm test onceki 8 hata disinda yeni hata uretmesin; yeni test ekle. PageSpeed/gorunum degismesin.
 5) Sorunsuzsa canli dala al. Sonucu ciktilar kontrol/086-sonuc.md'ye yaz (degisen dosyalar, testler, geri alma komutu, kapsam disi kalan cikti yollari varsa liste) ve Telegram'a 3 satirdan uzun olmayan ozet yaz (&& ile bagla).
+
+MUHAMMET ONAYI (23:01): Deneme kullanicisi TUM evrak ciktilarinda (her belge turu, her cikti yolu: yazdir, PDF, indir, Word/Excel/HTML disa aktarim, toplu/kayitli cikti, toplu "yillik" paket dahil) bandi ve filigrani ZORUNLU tasimali. Hicbir cikti yolu atlanmasin; tum cikti yollarini tek tek say ve sonuc dosyasina listele. Sunucu tarafinda uretilen/indirilen her dosyaya da ayni bant+filigran eklensin.
