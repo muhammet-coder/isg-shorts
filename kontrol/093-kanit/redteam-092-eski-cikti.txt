@@ -1,0 +1,57 @@
+S4.kayit :: A=201 B=201 (example.com benzeri alan adi engeli: YOK)
+S4.088-atlama :: ayni alan adinda 5 yeni e-posta + farkli unvan/telefon -> HTTP 201,201,201,201,201
+S4.gmail-normalize :: 201 sonra 403 (403 beklenir)
+S4.tek-kullanimlik :: mailinator -> 403
+S4.tek-kullanimlik2 :: guerrillamail.info -> 201
+S4.tek-kullanimlik3 :: yopmail.fr -> 403
+S4.eposta-bicim :: gecersiz bicim -> 400 {"hata":"Geçerli bir e-posta gerekli"}
+S8.xss-kayit :: HTML iceren unvan/eposta -> 400 {"hata":"Geçerli bir e-posta gerekli"}
+S9.kayit-numaralandirma :: kayitli e-posta+yanlis parola -> 403 "Bu bilgilerle daha önce deneme kullanıld" ; yeni e-posta -> 201
+S9.login-numaralandirma :: kayitli:401 {"hata":"E-posta veya parola hatalı"} | kayitsiz:401 {"hata":"E-posta veya parola hatalı"} | ayni=true
+S9.sifirla-numaralandirma :: kayitli:{"ok":true,"epostaKapali":true,"mesaj":"E-posta gönderimi şu | kayitsiz:{"ok":true,"epostaKapali":true,"mesaj":"E-posta gönderimi şu | ayni=true
+S9.sifirla-hiz :: ayni e-posta 7 istek (tek IP) -> 200,200,200,429,429,429,429 (IP limiti 5/saat; e-posta basina limit kodda YOK)
+S7.es-zamanli-oturum :: 6 es zamanli oturum -> 200,200,200,200,200,200 (oturum siniri YOK)
+S7.parola-degisimi :: parola degisti(200) sonra ESKI jeton /api/katalog -> 200
+S2.lisans-askida :: platform-guncelle=200 | ESKI jeton: katalog=200 (47157B) riskler=200 me=200 cikti-izni=403 | yeni login=402
+S2.lisans-iptal :: platform-guncelle=200 | ESKI jeton: katalog=200 (47157B) riskler=200 me=200 cikti-izni=403 | yeni login=402
+S2.lisans-suresi-doldu :: platform-guncelle=200 | ESKI jeton: katalog=200 (47157B) riskler=200 me=200 cikti-izni=403 | yeni login=402
+S2.kullanici-listesi :: 200 1 kullanici
+S2.idor-kurulum :: risk=201 calisan=201 ekipman=201 {"id":1,"firma_id":3,"santiye_id":null,"ad":"A Calisan","tc":null,"gorev":null,"
+S2.idor GET /api/riskler/N :: B jetonu -> 404 {"hata":"Kayıt bulunamadı"}
+S2.idor GET /api/riskler :: B jetonu -> 200 []
+S2.idor GET /api/calisanlar :: B jetonu -> 200 []
+S2.idor PUT /api/calisanlar/N :: B jetonu -> 404 {"hata":"Çalışan bulunamadı"}
+S2.idor DELETE /api/calisanlar/N :: B jetonu -> 404 {"hata":"Çalışan bulunamadı"}
+S2.idor PUT /api/ekipmanlar/N :: B jetonu -> 404 {"hata":"Ekipman bulunamadı"}
+S2.idor DELETE /api/ekipmanlar/N :: B jetonu -> 404 {"hata":"Ekipman bulunamadı"}
+S2.idor POST /api/ekipmanlar/N/kontroller :: B jetonu -> 400 {"hata":"Ekipman bulunamadı"}
+S2.idor DELETE /api/ekipmanlar/kontroller/N :: B jetonu -> 404 {"hata":"Kontrol kaydı bulunamadı"}
+S2.idor GET /api/santiyeler/N/snapshot :: B jetonu -> 404 {"hata":"Şantiye bulunamadı"}
+S2.idor PUT /api/santiyeler/N/snapshot :: B jetonu -> 404 {"hata":"Şantiye bulunamadı"}
+S2.idor PUT /api/admin/kullanicilar/N/durum :: B jetonu -> 404 {"hata":"Kullanıcı bulunamadı"}
+S2.idor PUT /api/admin/kullanicilar/N/parola :: B jetonu -> 404 {"hata":"Kullanıcı bulunamadı"}
+S2.idor GET /api/admin/denetim-izi :: B jetonu -> 200 [{"id":81,"firma_id":4,"kullanici_id":7,"rol":"yonetici","islem":"PUT /api/santiyeler/1/sn
+S2.idor GET /api/osgb/portfoy :: B jetonu -> 403 {"hata":"Bu bölüm yalnız OSGB hesapları içindir."}
+S2.idor-sonrasi :: A calisanlari 200 [{"id":1,"firma_id":3,"santiye_id":null,"ad":"A Calisan","tc":null,"gorev":null,
+S6.platform /api/platform/firmalar :: musteri jetonu=403 yanlis anahtar=403
+S6.platform /api/platform/hareket/ozet :: musteri jetonu=403 yanlis anahtar=403
+S6.platform /api/platform/odemeler :: musteri jetonu=403 yanlis anahtar=403
+S6.platform /api/platform/sistem :: musteri jetonu=403 yanlis anahtar=403
+S6.platform-kaba-kuvvet :: 40 yanlis anahtar -> 403 (429 yok = hiz siniri YOK)
+S1.login-kaba-kuvvet :: 40 yanlis parola -> {"401":40} 5420ms (kilit/429 yok)
+S1.sonra-dogru-parola :: 200 (hesap kilitlenmedi)
+S2.jwt :: alg=none -> 401 | imzasiz firma_id degisimi -> 401
+S5.dogrula-sahte-kod :: kuyruk=200 -> /api/dogrula/ISG-C-ABCD2345 = 200 {"gecerli":true,"belge_turu":"Risk Degerlendirmesi (DENEME - ÖRNEKTİR)","uretim_tarihi":"2026-12-05","isyeri":"Buyuk Holding A.S.","uretici":"ISG-PRO 
+S8.basliklar(yerel) :: content-security-policy=- ; x-frame-options=- ; x-content-type-options=- ; strict-transport-security=- ; referrer-policy=- ; permissions-policy=- ; access-control-allow-origin=- ; x-powered-by=Express
+S8.cors-preflight :: 200 acao=-
+S8.hata-govdesi(yerel NODE_ENV=test) :: 400 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>SyntaxError: Expected property name or &#39;}&#39; in JSON at position 1 (line 1 column 2)<br> &
+S8.yol-gecisi :: dotdot=404 rehber-slug=404 /src/server.js=404 /.env=404
+S8.logo :: svg=400 html-png-uzantili=400 sihirli-bayt+script=200 (yalniz ilk 4 bayt kontrolu; cozumleme/yeniden kodlama yok)
+S6.testonay(yerel mod=kapali) :: 404
+S6.odeme-baslat :: 503 {"hata":"Online ödeme çok yakında. Şimdilik satın alma için: 0 (533) 145 49 44 · muhammetcelikel@gma
+[PAYTR] bildirim geldi oid=x status=success tutar=100 ip=::ffff:127.0.0.1
+[PAYTR] hash HATALI veya eksik alan
+S6.paytr-sahte-hash :: 400 HASH
+S9.anonim-uclar :: /api/me=401 /api/katalog=401 /api/riskler=401 /api/admin/kullanicilar=401 /api/osgb/portfoy=401 /api/platform/firmalar=403 /api/odeme/gecmis=401 /api/logo=401 /api/site-ayar=200 /api/istatistik=200 /api/ilanlar=200 /api/mbc/katalog=200 /api/sozlesmeler=200 /api/saglik-durum=200 /api/trafik=404 /api/forum=404
+S9.site-ayar-alanlari :: iletisim_tel,iletisim_mail,hero_baslik,hero_alt,hakkimizda,fiyat,hero_foto_panelden,tanitim_panelden,sat_unvan,sat_vergi_dairesi,sat_vergi_no,sat_mersis,sat_adres,sat_kep,sat_sunucu_yeri,sozlesme_surum,sozlesme_eksik
+BITTI

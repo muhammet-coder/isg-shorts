@@ -1,0 +1,7 @@
+logo 200
+RISK#1=200 {"ok":true,"kod":"ISG-2026-GXUN3A","hak":{"tur":"RISK","kullanilan":1,"ek":0,"toplam":2,"kalan":1},"hak_tukett RISK#2=200 {"ok":true,"kod":"ISG-2026-TK7FK3","hak":{"tur":"RISK","kullanilan":2,"ek":0,"toplam":2,"kalan":0},"hak_tukett RISK#3=403 {"ok":false,"neden":"hak","hata":"Bu isyeri icin yillik belge hakki doldu (Risk Değerlendirmesi: 2/2). Ek hak  RISK#4=403 {"ok":false,"neden":"hak","hata":"Bu isyeri icin yillik belge hakki doldu (Risk Değerlendirmesi: 2/2). Ek hak 
+PKD (pro, aktif) beyan=PKD -> 403 | ayni belge beyan=DOF -> 200
+DOF x12 (RISK/PKD yerine beyan) -> 200,200,200,200,200,200,200,200,200,200,200,200
+ayni firma farkli isyeri adi x5 (pro: 3 sinir) -> 200,200,403,403,403
+hak tablosu satir 1
+cikis=0

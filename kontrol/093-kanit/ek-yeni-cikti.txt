@@ -1,0 +1,8 @@
+pasif kullanici: yonetici pasifledi=200 -> ESKI jeton GET riskler=401 POST riskler=401
+pasif yeni login=401
+2MB firma unvani kayit -> 201
+12MB snapshot PUT -> 404 {"hata":"Şantiye bulunamadı"}
+anonim 5MB login govdesi -> 401 (40MB sinir, kimliksiz)
+16 es zamanli yanlis login toplam 856ms (bcrypt senkron: olay dongusu bloklanir)
+login yagmuru sirasinda saglik-durum gecikmesi=4ms
+cikis=0

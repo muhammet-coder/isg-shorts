@@ -1,0 +1,3 @@
+ESKİ KOD: kayıt 201 giriş 200 risk yazma 201
+YENİ KOD: eski oturum jetonu → /api/me 200 · riskler 200 (1 kayıt) · yeniden giriş 200 · çıktı izni 200 · eposta_dogrulandi sütunu true · oturum_surumu true · mevcut kullanıcı doğrulanmış sayıldı true
+YÜKSELTME TAMAM
