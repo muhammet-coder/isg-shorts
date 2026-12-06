@@ -1,4 +1,4 @@
-# Gorev 096: Kacak/yetkisiz giris onleme (095'ten SONRA, 093/094 uzerine)
+# Gorev 096: Kacak/yetkisiz giris onleme (097, 098 VE 099 bittikten SONRA)
 
 Muhammet onceligi: sisteme kacak giris. Hedef: hesap paylasimi, calinmis/tahmin edilmis parola, bot ile kayit/giris, platform paneline yetkisiz erisim. Yedek al, ayri dal (giris-096), her madde ayri commit + test, testler gecmeden canli dala alma, geri alma komutu. Mevcut musteri akislarini gereksiz bozma (giris suresi uzamasin); degisen davranislari net yaz. 092 raporundaki "oturum sinirsiz", "kaba kuvvet" ve "e-posta dogrulama" bulgularinin kalan kismina bak.
 YAP:
