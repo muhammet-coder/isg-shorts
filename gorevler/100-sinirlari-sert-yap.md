@@ -1,0 +1,4 @@
+# Gorev 100: Calisan/kullanici sinirlarini SERT yap (096'dan sonra, kucuk gorev)
+
+Karar (Muhammet): su an siniri asmis kullanici YOK. Bu yuzden 098/099'daki "asmis hesapta yalniz uyari" yumusatmasi kaldirilsin: Starter (10 calisan, 3 kullanici) ve Professional (150 calisan, 9 kullanici) sinirina ulasinca YENI calisan/kullanici ekleme sunucuda ENGELLENSIN (src/calisan-siniri.js karar() ve kullanici siniri). Enterprise/OSGB etkilenmez; Muhammet ve ornek hesaplar muaf (mevcut muafiyet korunur). Mesajlar ayni: Starter "Professional'a gecin", Pro "iletisime gecin (/#iletisim)".
+YAP: 1) engeli ac (>= mantigi), mevcut kayitlari silme; 2) panel istisnasi (+N hak, 089) calisan/kullanici icin de gecerli olsun (yoksa ekle, gerekceli/loglu); 3) test (sinirda ekleme engellenir, istisna ile gecer, Enterprise etkilenmez) + kontrol/100-sonuc.md + Telegram 3 satir ozet (&& ile bagla). Yedek, geri alma komutu.
