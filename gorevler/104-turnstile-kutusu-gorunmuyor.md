@@ -1,0 +1,9 @@
+# Gorev 104: Turnstile acik ama kayit formunda kutu gorunmuyor (ONCELIKLI)
+
+Durum (6 Aralik 19:55): Muhammet Cloudflare'de widget olusturdu, Site Key + Secret Key'i panel > Sistem Durumu > Robot dogrulamasi'na girdi, "acik" gorunuyor. GET /api/giris-ayar canlida "turnstile":"0x4AAAAAAAGi3gsaoX67DZ-OB" donuyor (anahtar sunucuda kayitli). Cloudflare'de "Purge Everything" yapildi. Buna ragmen gizli sekmede isg-pro.com/app > "14 gunluk deneme" > kayit formunda (en alta kadar kaydirildi) Turnstile kutusu GORUNMUYOR.
+Beklenen: #tsKayit elemani (app.html ~satir 4151) kayit formunda 'Kayit ol' dugmesinin ustunde render edilmeli. Giris (e-posta+parola) ekraninda yalniz 2 hatali denemeden sonra cikmasi normal.
+YAP (kayit/giris akisini bozmadan):
+1) Gercek tarayicida (Playwright/Chromium sunucuda, localhost uzerinden; canliya betikle istek ATMA, 1010 engeli var; gerekirse normal tarayici User-Agent) kayit formunu ac, konsol hatalarini + ag isteklerini (challenges.cloudflare.com/turnstile/v0/api.js yuklendi mi, CSP engeli, tsBaslat() cagrildi mi, kForm gorunurken tsCiz('tsKayit') calistiriliyor mu) kaydet ve ekran goruntusu al.
+2) Kok nedeni bul: olasiliklar (a) tsBaslat hicbir yerden cagrilmiyor veya 14 gun deneme akisi kForm yerine baska bir form/adim kullaniyor; (b) script yuklenmeden once kForm gorunur olmus ve sonrasi tetiklenmiyor; (c) CSP (script-src/frame-src/connect-src challenges.cloudflare.com) veya baska bir engel; (d) #tsKayit hide sinifi/yerlesim; (e) canli sunucu eski surum servis ediyor / onbellek (HTML cache basliklari, Cloudflare cache kurali; app.html icin Cache-Control).
+3) Duzelt, canliya al, canlida DOGRULA (gercek tarayici ile; kayit olusturma, form gonderme YOK). Kutu gorunmeli ve token alinmali. Cloudflare erisilemez/engelli ise kayit yine calissin (kilitlenme yok).
+4) Rapor kontrol/104-sonuc.md + Telegram 4 satir ozet (&& ile bagla): kok neden, ne degisti, dogrulama. Yedek + geri alma komutu.
