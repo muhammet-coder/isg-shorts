@@ -1,0 +1,36 @@
+== A) giris-ayar (Turnstile tanimsiz beklenir)
+{"turnstile":null,"giris_esik":2} [HTTP 200]
+== B) CSP basligi (report-only) challenges.cloudflare.com iceriyor mu
+challenges.cloudflare.com
+== C) kayit: zayif parola reddi (hesap acilmaz)
+{"hata":"Parola en az 10 karakter olmalı.","kod":"parola-politikasi","neden":"kisa"} [HTTP 400]
+{"hata":"Bu parola çok yaygın kullanılan parolalara çok benziyor. Birkaç kelimeden oluşan, kişisel olmayan daha uzun bir ifade seçin.","kod":"parola-politikasi","neden":"yaygin"} [HTTP 400]
+{"hata":"Bu parola çok yaygın kullanılan parolalara çok benziyor. Birkaç kelimeden oluşan, kişisel olmayan daha uzun bir ifade seçin.","kod":"parola-politikasi","neden":"yaygin"} [HTTP 400]
+== D) login kaba kuvvet: olmayan hesap, 6 yanlis parola
+{"hata":"E-posta veya parola hatalı"} [HTTP 401]
+{"hata":"E-posta veya parola hatalı"} [HTTP 401]
+{"hata":"E-posta veya parola hatalı"} [HTTP 401]
+{"hata":"E-posta veya parola hatalı"} [HTTP 401]
+{"hata":"Çok fazla hatalı deneme yapıldı. Güvenliğiniz için bu işlem geçici olarak kapatıldı — yaklaşık 15 dakika sonra tekrar deneyin.","kod":"giris-kilit","bekle":900} [HTTP 429]
+{"hata":"Çok fazla hatalı deneme yapıldı. Güvenliğiniz için bu işlem geçici olarak kapatıldı — yaklaşık 15 dakika sonra tekrar deneyin.","kod":"giris-kilit","bekle":899} [HTTP 429]
+== E) panel giris ucu: 6 yanlis anahtar (yalniz bu IP kilitlenir)
+{"hata":"Platform yönetimi anahtarı geçersiz","kalan":4} [HTTP 403]
+{"hata":"Platform yönetimi anahtarı geçersiz","kalan":3} [HTTP 403]
+{"hata":"Platform yönetimi anahtarı geçersiz","kalan":2} [HTTP 403]
+{"hata":"Platform yönetimi anahtarı geçersiz","kalan":1} [HTTP 403]
+{"hata":"Çok fazla hatalı giriş — kilitlendi (30 dk).","bekle":1800} [HTTP 429]
+{"hata":"Çok fazla hatalı giriş — yaklaşık 30 dakika sonra tekrar deneyin.","bekle":1799} [HTTP 429]
+== F) anahtarsiz platform uclari
+/api/platform/guvenlik -> {"hata":"Çok fazla hatalı platform girişi — yaklaşık 30 dakika sonra tekrar deneyin.","bekle":1798} [HTTP 429]
+/api/platform/oturumlar -> {"hata":"Çok fazla hatalı platform girişi — yaklaşık 30 dakika sonra tekrar deneyin.","bekle":1798} [HTTP 429]
+/api/platform/giris-guvenligi -> {"hata":"Çok fazla hatalı platform girişi — yaklaşık 30 dakika sonra tekrar deneyin.","bekle":1797} [HTTP 429]
+/api/platform/turnstile -> {"hata":"Çok fazla hatalı platform girişi — yaklaşık 30 dakika sonra tekrar deneyin.","bekle":1797} [HTTP 429]
+/api/platform/inceleme -> {"hata":"Çok fazla hatalı platform girişi — yaklaşık 30 dakika sonra tekrar deneyin.","bekle":1796} [HTTP 429]
+== G) musteri oturum ucu jetonsuz
+{"hata":"Kimlik doğrulaması gerekli"} [HTTP 401]
+== H) sifre sifirlama: kayitsiz e-posta yaniti
+{"ok":true,"mesaj":"Bu e-posta sistemde kayıtlıysa parola sıfırlama bağlantısı gönderildi. Gelen kutunuzu (ve spam klasörünü) kontrol edin."} [HTTP 200]
+== I) panel sayfasi yeni arayuz
+cikisYapPanel gsYukle incelemeYukle kodsuzDevam oturumlarYukle pgKaydet tsKaydet x-panel-oturum 
+== J) app sayfasi yeni arayuz
+baska-cihaz en az 10 parolaUyariGoster tsBaslat tumCihazCikis 

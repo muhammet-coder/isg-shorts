@@ -1,0 +1,20 @@
+kurulum :: A=201 B=201
+S7.es-zamanli-oturum :: 6 giris (Pro firma) -> /api/me: 401,401,401,200,200,200 (beklenen: ilk 3 -> 401, son 3 -> 200)
+S7.baska-cihaz-bildirimi :: 401 kod=baska-cihaz mesaj="Başka bir cihazdan giriş yapıldığı için bu oturum kapatıldı."
+S7.yeni-cihaz-isareti :: platform yeni-cihazlar kayit=3 | e-posta tetiklendi (smtp yok -> denetim izinde "atlandi")
+S7.platform-oturum-listesi :: 200 aktif=4 alanlar=jti,kullanici_id,firma_id,ip,cihaz,sinif,ts,son,bitis,yeni_cihaz,eposta,rol,firma,paket,tip,sinir,anahtar
+S7.tum-cihazlardan-cikis :: 200 sonra eski jetonlar: 401,401
+S7.parola-degisimi :: zayif parola=400(kisa) ; guclu=200 ; ESKI jeton /api/katalog -> 401 (beklenen 401)
+S2.lisans-askida :: ESKI jeton: katalog=401 riskler=401 | yeni login=402
+S2.lisans-iptal :: ESKI jeton: katalog=401 riskler=401 | yeni login=402
+S2.lisans-suresi-doldu :: ESKI jeton: katalog=401 riskler=401 | yeni login=402
+S1.login-kaba-kuvvet :: 40 yanlis parola (tek IP+e-posta) -> {"401":4,"429":36} 794ms
+S1.kilitliyken-dogru-parola :: 429 (kilitliyken dogru parola da reddedilir)
+S1.baska-ip-dogru-parola :: 200 (hesap sahibi baska IP den girebilir)
+S6.platform-kaba-kuvvet :: 12 yanlis anahtar (ham baslik) -> 403,403,403,403,429,429,429,429,429,429,429,429 | kilitliyken DOGRU anahtar: 429
+S6.platform-giris-ucu-kaba-kuvvet :: 7 yanlis anahtar -> 403,403,403,403,429,429,429
+S6.panel-giris-kayitlari :: son girisler: BAŞARISIZ (kilitli-ip) | BAŞARISIZ (yanlis-anahtar, kilitlendi 1800 sn) | BAŞARISIZ (yanlis-anahtar)
+S9.kayit-numaralandirma :: kayitli+yanlis(guclu) parola -> 403 "Bu bilgilerle hesap açılamadı: daha önce" ; kayitli+zayif -> 400 ; kayitsiz+zayif -> 400 (zayif parola yaniti hesap var/yok farkini ele vermez: true)
+S9.login-numaralandirma :: kayitli:401 kayitsiz:401 ayni=true
+S9.sifirla :: ayni e-posta 4 istek -> 200,200,200,200
+BITTI
