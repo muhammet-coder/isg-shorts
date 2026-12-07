@@ -7,3 +7,5 @@ YAP (mail ajaninin akisini bozmadan, gonderim cron'una dokunma; once yedek):
 3) Ayni firmaya ikinci kez giden (hatirlatma) var mi, bu adrese hatirlatma kuyruga girmis mi kontrol et ve iptal et.
 4) Cevap botuna dair: ajan bu otomatik cevabi "gercek firma cevabi" sanip bir sey yapmasin (otomatik cevap/bounce deseni "kabul edilmedi", "kayitli olmayan", "destek talebi" -> ilgisiz say); gerekirse tarama koduna ekle.
 5) Rapor kontrol/106-sonuc.md + Telegram 4 satir ozet (&& ile bagla): hangi adres, neden listedeydi, ne yapildi. Yedek + geri alma komutu.
+
+EK (7 Aralik 12:12): Telegram'a "Mail yaniti geldi" ile dusen kayit: Firma = Egeilker Kumas, gonderen destek@natro.com. Yani firma kaydindaki e-posta adresi destek@natro.com. Bu firmayi listeden "atla" isaretle (baska adresi varsa ona bak), ayni sekilde adres alan adi saglayicisi (hosting) destek hatti olan diger firma kayitlarini tara.
