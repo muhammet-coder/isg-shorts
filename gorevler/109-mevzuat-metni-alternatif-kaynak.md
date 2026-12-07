@@ -24,3 +24,6 @@ YAP:
 3) 108'deki havuz secimi bu dosyalari artik kullansin; Risk/Acil/Hizmetleri icin bugunun konu listesini yeniden uret ve Telegram ozetine ekle.
 4) Hicbir kaynak acilmazsa: hangi URL hangi hatayi verdi yaz, uydurma, Muhammet'e "metni elle yapistir" DEME; sadece raporla.
 5) kontrol/109-sonuc.md + Telegram 4 satir ozet. Cron'a dokunma.
+
+EK GOREV (ayni dosya, 109 bittikten sonra): Muhammet her gorev icin Telegram'dan mesaj yazmak zorunda kalmasin.
+6) Gorevler dalini (muhammet-coder/isg-shorts, branch gorevler) 10 dakikada bir kontrol eden bir cron/zamanlayici kur: yeni numarali gorev dosyasi (daha once calistirilmamis, "tamam" listesinde olmayan) varsa kendisi baslatsin, Telegram'a GOREV BASLADI/BITTI yazsin. 3 kez basarisiz olan gorevi atla ama Telegram'a "ATLANDI: <no> <sebep>" yaz (sessiz atlama yok). Ayni anda tek gorev. Mevcut cron satirlarini bozma, yedek al, geri alma komutunu raporla.
