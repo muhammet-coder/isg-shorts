@@ -1,0 +1,9 @@
+# Gorev 113: Apify aramalarini tekstilden cikar; otomotiv ve otel sektorlerini dene
+
+Muhammet (08.12): "Tekstilden cikalim, otomotiv veya otel sektorune yonelelim." 8 Aralik Izmir denemesi %27 (9/33) ile %30 esiginin altinda kaldi, buyuk parti cekilmedi. Kurallara, mail limitlerine, gonderim mantigina, 070/073/074 kurallarina (30'luk deneme, %30 esik, gunluk 1 $ / toplam 5 $ sinir, cift ucret onleme, web+mail filtresi) DOKUNMA. Calisan dosyalarin yedegini al.
+YAP (~/isg-mail-ajan/apify_otomasyon.py ve ilgili ayar/arama dosyalari):
+1) Tekstil/konfeksiyon/hazir giyim aramalarini cekim listesinden CIKAR (silme, "# KAPATILDI 08.12 tekstil" diye yoruma al; ileride geri acilabilsin). Daha once cekilmis tekstil firmalari firmalar.csv/durum.csv'de aynen kalsin.
+2) Yeni arama kategorileri: (a) otomotiv yan sanayi (otomotiv yedek parca ureticisi, oto aksam/kalip/enjeksiyon/sac isleme, Bursa ve Kocaeli OSB agirlikli); (b) otel (otel, butik otel, tatil koyu; Antalya, Istanbul). Her kategori icin Turkce arama ifadeleri ve sehirleri sen sec; "oto servis/tamirci" ve "araba galerisi" gibi bireysel kucuk isletmeleri ILK denemede dahil ETME.
+3) Her sektorden ayri 30'luk DENEME partisi cek (en fazla 30 yer/sektor); her biri icin kurallardan gecen orani, mail cikan orani ve firma basina maliyeti olc. Oran %30 ve uzeri olan sektorun buyuk partisini mevcut kurallarla (gunluk/toplam butce siniri icinde) cek; ikisi de gecerse ikisi de cekilsin, hicbiri gecmezse ikisinde de buyuk parti CEKME.
+4) Mail sablonlarinda tekstile ozel ifade varsa mailleri gondermeden once Telegram'a yaz ve gonderimi o firma icin DURDUR (sablonu degistirme, sadece raporla); sektore ozel ifade yoksa mevcut sablon kalsin.
+5) Sonucu ciktilar kontrol/113-sonuc.md'ye yaz; Telegram'a tek mesaj: sektor basina oran, maliyet, eklenen firma sayisi, buyuk parti cekildi mi (&& ile bagla). Anahtar/deger yazdirma.
