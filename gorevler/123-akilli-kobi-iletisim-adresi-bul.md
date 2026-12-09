@@ -1,0 +1,8 @@
+# Gorev 123: Akilli KOBI resmi iletisim adresini bul; dogrulanirsa 120'deki maili gonder
+
+Muhammet (09.12 08:29) bilgi@akillikobi.org.tr adresini kendisi de bulamadi. 120 gonderilmedi (adres teyitsiz). Onun mail metni (`gorevler/ref/mail_akillikobi.txt`) ve gonderim kurallari 120'deki gibi.
+1. Resmi kaynaklarda iletisim e-postasini ara: akillikobi.org.tr/akilli-kobi-yardim sayfasi, akillikobi.org ve akillikobi.org.tr alt sayfalari (Hakkimizda, Gizlilik/KVKK, Kullanim Kosullari, Bilgi Bankasi altbilgisi), https://www.tobb.org.tr/KobiArastirma/Sayfalar/AkilliKOBIPlatformu.php (TOBB KOBI Arastirma ve Danismanlik Merkezi Mudurlugu), eticaret.gov.tr site profili (akillikobi.org.tr). Siteler sunucudan acilmazsa web aramasi ve onbellekle dene; yalniz resmi alan adlarina veri gir.
+2. Sitede ACIKCA yazan adresi AYNEN not et (kaynak URL'si ile). Birden fazla varsa: Akilli KOBI platform destegi/tedarikci icin olan adresi sec (genel TOBB santral adresi ya da kisi adresi DEGIL).
+3. GONDERME KOSULU: adres @akillikobi.org.tr veya @akillikobi.org alan adinda VE bir resmi sayfada acikca yaziyorsa 120'deki kurallarla (info@mbcworlddijital.com'dan, tek alici, tek deneme, kampanya kayitlarina ekleme yok, ayni konu+alici Gonderilmis'te varsa gonderme) mail metnini AYNEN gonder. Aksi halde (TOBB alan adi, kisi adresi, belirsiz, hic yok) GONDERME; bulgulari raporla.
+4. Mail ayrica sitede bir iletisim FORMU varsa onu doldurma (yalniz varligini ve alanlarini raporla).
+5. Sonuc kontrol/123-sonuc.md'ye (bulunan adres, kaynak URL, gonderildi/gonderilmedi, tarih-saat, Message-ID) ve Telegram'a kisa: "Akilli KOBI maili gonderildi" veya "Akilli KOBI adresi bulundu, onay bekliyor: <adres>" / "bulunamadi" (&& ile bagla).
