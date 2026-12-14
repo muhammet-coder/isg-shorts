@@ -1,0 +1,155 @@
+[
+ {
+  "sira": 1,
+  "orijinal": "20261214-123714-video-2109.mp4",
+  "sure": 20.0,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 1.88,
+  "dosya": "001.mp4"
+ },
+ {
+  "sira": 2,
+  "orijinal": "20261214-123714-video-2110.mp4",
+  "sure": 46.6,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 19.92,
+  "dosya": "002.mp4"
+ },
+ {
+  "sira": 3,
+  "orijinal": "20261214-123714-video-2111.mp4",
+  "sure": 33.1,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 14.42,
+  "dosya": "003.mp4"
+ },
+ {
+  "sira": 4,
+  "orijinal": "20261214-123714-video-2112.mp4",
+  "sure": 11.8,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 1.26,
+  "dosya": "004.mp4"
+ },
+ {
+  "sira": 5,
+  "orijinal": "20261214-123714-video-2113.mp4",
+  "sure": 16.2,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 5.33,
+  "dosya": "005.mp4"
+ },
+ {
+  "sira": 6,
+  "orijinal": "20261214-123714-video-2114.mp4",
+  "sure": 34.6,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 2.01,
+  "dosya": "006.mp4"
+ },
+ {
+  "sira": 7,
+  "orijinal": "20261214-123714-video-2115.mp4",
+  "sure": 13.9,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 0.77,
+  "dosya": "007.mp4"
+ },
+ {
+  "sira": 8,
+  "orijinal": "20261214-123714-video-2116.mp4",
+  "sure": 31.6,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 4.57,
+  "dosya": "008.mp4"
+ },
+ {
+  "sira": 9,
+  "orijinal": "20261214-123714-video-2117.mp4",
+  "sure": 31.6,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 4.57,
+  "dosya": "009.mp4"
+ },
+ {
+  "sira": 10,
+  "orijinal": "20261214-123714-video-2118.mp4",
+  "sure": 10.1,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 2.01,
+  "dosya": "010.mp4"
+ },
+ {
+  "sira": 11,
+  "orijinal": "20261214-124116-video-2122.mp4",
+  "sure": 26.0,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 2.24,
+  "dosya": "011.mp4"
+ },
+ {
+  "sira": 12,
+  "orijinal": "20261214-124116-video-2123.mp4",
+  "sure": 27.6,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 8.89,
+  "dosya": "012.mp4"
+ },
+ {
+  "sira": 13,
+  "orijinal": "20261214-124116-video-2124.mp4",
+  "sure": 43.9,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 12.9,
+  "dosya": "013.mp4"
+ },
+ {
+  "sira": 14,
+  "orijinal": "20261214-124116-video-2125.mp4",
+  "sure": 27.7,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 3.69,
+  "dosya": "014.mp4"
+ },
+ {
+  "sira": 15,
+  "orijinal": "20261214-124116-video-2126.mp4",
+  "sure": 12.1,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 2.32,
+  "dosya": "015.mp4"
+ },
+ {
+  "sira": 16,
+  "orijinal": "20261214-124116-video-2127.mp4",
+  "sure": 16.2,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 4.58,
+  "dosya": "016.mp4"
+ },
+ {
+  "sira": 17,
+  "orijinal": "20261214-124116-video-2128.mp4",
+  "sure": 25.3,
+  "cozunurluk": "720x1280",
+  "ses": "var",
+  "boyut_mb": 3.34,
+  "dosya": "017.mp4"
+ }
+]
