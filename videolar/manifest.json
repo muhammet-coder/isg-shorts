@@ -1,0 +1,71 @@
+{
+ "gorev": 147,
+ "videolar": [
+  {
+   "sira": 101,
+   "dosya": "101.mp4",
+   "orijinal_ad": "20261214-172340-video-2160.mp4",
+   "gelme_zamani": "2026-12-14T17:24:03+03:00",
+   "sure_sn": 30.9,
+   "cozunurluk": "720x1280",
+   "ses": "var",
+   "boyut_mb": 14.15,
+   "caption": ""
+  },
+  {
+   "sira": 102,
+   "dosya": "102.mp4",
+   "orijinal_ad": "20261214-172340-video-2161.mp4",
+   "gelme_zamani": "2026-12-14T17:24:07+03:00",
+   "sure_sn": 20.5,
+   "cozunurluk": "720x1280",
+   "ses": "var",
+   "boyut_mb": 17.25,
+   "caption": ""
+  },
+  {
+   "sira": 103,
+   "dosya": "103.mp4",
+   "orijinal_ad": "20261214-172341-video-2162.mp4",
+   "gelme_zamani": "2026-12-14T17:24:08+03:00",
+   "sure_sn": 14.0,
+   "cozunurluk": "720x1280",
+   "ses": "var",
+   "boyut_mb": 12.07,
+   "caption": ""
+  },
+  {
+   "sira": 104,
+   "dosya": "104.mp4",
+   "orijinal_ad": "20261214-172341-video-2163.mp4",
+   "gelme_zamani": "2026-12-14T17:24:10+03:00",
+   "sure_sn": 11.4,
+   "cozunurluk": "720x1064",
+   "ses": "var",
+   "boyut_mb": 9.99,
+   "caption": ""
+  },
+  {
+   "sira": 105,
+   "dosya": "105.mp4",
+   "orijinal_ad": "20261214-172341-video-2164.mp4",
+   "gelme_zamani": "2026-12-14T17:24:11+03:00",
+   "sure_sn": 10.0,
+   "cozunurluk": "720x1280",
+   "ses": "var",
+   "boyut_mb": 8.86,
+   "caption": ""
+  },
+  {
+   "sira": 106,
+   "dosya": "106.mp4",
+   "orijinal_ad": "20261214-172341-video-2165.mp4",
+   "gelme_zamani": "2026-12-14T17:24:13+03:00",
+   "sure_sn": 17.9,
+   "cozunurluk": "720x1244",
+   "ses": "var",
+   "boyut_mb": 15.7,
+   "caption": ""
+  }
+ ]
+}
