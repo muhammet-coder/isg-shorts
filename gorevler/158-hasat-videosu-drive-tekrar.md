@@ -1,0 +1,3 @@
+# Gorev 158: 157'yi TEKRAR calistir — Drive paylasimi artik herkese acik
+
+Muhammet 16 Aralik 17:04 TR'de Drive dosyasinin paylasimini "Baglantiya sahip olan herkes" yapti (157 calisirken dosya kisitliydi, bu yuzden indirilemedi). gorevler/157-hasat-videosu-drive.md'deki adimlarin AYNISINI simdi bastan uygula (dosya id: 1_-Jq6-X0_8sJdjkZS_sub3tUGV8F2rV7): indir, ffprobe ile video oldugunu dogrula, < 45 MB'a kucult (sesi koru), `hasat-video` dalina videolar/hasat-01.mp4 + manifest.json koy, orijinali sunucuda tut. Sonuc ciktilar kontrol/158-sonuc.md + Telegram tek satir (&& ile bagla; git -c user.name=isgpro-ajan; force yok). Hicbir dosya silinmez.
