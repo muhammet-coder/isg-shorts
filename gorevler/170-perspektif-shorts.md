@@ -3,7 +3,7 @@
 Muhammet istedi (17 Aralik 23:06 TR). Dosya Drive'a sigmiyor; kaynak YouTube.
 
 1) INDIR (en fazla 15 dk dene, sonra birak ve raporla):
-   - Video: Business Channel TV (UCLPc5pYOl2clEkCA82Sfb0Q) yuklemelerinde "Muhammet Celikel"/Perspektif programi (gorev 163 taramasinda bulunan; video id'yi API ile bul). Muhammet'in kendi kanalinda ayni program varsa (son yuklemeler) o da kaynak olabilir.
+   - GUNCELLEME (23:07): Muhammet "BIZIM KANALDAN indirsin" dedi. Kaynak = Muhammet'in kendi kanalindaki Perspektif / Business Channel program videosu (son yuklemelerde; baslikta "Perspektif" veya "Business Channel"; video id'yi kendi kanalin uploads listesinden API ile bul). Video ozel (private) ise yt-dlp indiremez: bunu raporla ve "videoyu Liste disi yapin" diye Telegram'a yaz. Kendi kanalinda bulamazsan Business Channel TV kanalindaki ayni program yedek kaynaktir.
    - yt-dlp'yi guncelle (pip -U, venv icinde) ve sirayla dene: varsayilan; `--extractor-args "youtube:player_client=tv,web_safari"`; `player_client=android_vr`; `player_client=mweb`. 720p yeterli.
    - Muhammet'in tarayici cerezi / sifresi KULLANILMAZ, istenmez.
    - Hepsi basarisizsa: Telegram'a "YouTube indirmeye izin vermedi; videoyu WeTransfer linkiyle gonderin" yaz ve DUR (raporu yine yaz).
