@@ -1,0 +1,8 @@
+# 169 sonuc: 17 Aralik bulteni (ses + istatistik + site)
+
+- Ses (edge-tts, tr-TR-AhmetNeural, rate +0%, atempo yok): mark.mp3 59.160 sn (+0Hz, 120 kelime; 2 uzun sessizlik kesildi), muhammet.mp3 69.456 sn (-15Hz, 122 kelime). Metinler ref dosyalarindan AYNEN, degistirilmedi. ciktilar dali bulten/2026-12-17/ (mp3, vtt, txt).
+- Istatistik: 5 kayit eklendi (Aksaray, Bursa/Iznik, Sirnak/Cizre, Adana/Yuregir, Antalya/Kepez); 99 -> 104. Mevcut kategoriler kullanildi. Aksaray olay metninde "7-8 metre" kaynaktaki "yaklasik 8 metre" olarak duzeltildi.
+- Site: https://isg-pro.com/haberler/2026-12-17-aksaray-direk-iznik-zeytin-cizre-servis-adana-depo-yangini (haber.py yayinla, 200 dogrulandi; video henuz yok, cron esler). 5 kaynak linki, mevzuat 6331 m.11 (metinde ifade farki yok, degisiklik yapilmadi).
+- Kaynak kontrolu (sondakika.com): Arefe Demirez (27), Aksaray Sarayhan, MEDAS, ~8 m: dogru. Basri Seymen Iznik Dereköy, ~4 m ("iddia edildigi" kaydiyla), saat 10.00: dogru. Adana Yuregir yedek parca deposu, dumandan 11 isci: dogru. Antalya Kepez Mohammad A. (21): dogru.
+- Celisen/not: (1) Cizre: haber basligi "1 olu, 9 yarali" ama govdede "minibuste 10 kisi yaralandi" ifadesi var; metinde "dokuz yarali" (baslik/ ozet) birakildi. Kaynak olenin "isci" oldugunu degil "yolcu" dedigini yaziyor, minibus isci tasiyordu. (2) Aksaray olayi kaynakta "dun" (16 Aralik); Mark metni "bugun" haber cercevesinde. (3) Kepez'de kaynak "cimento harci", Mark "beton harci" diyor; kucuk fark, metne dokunulmadi. (4) Kepez isci yabanci uyruklu, Mark'ta yok. Iznik yasi kaynakta yok, metinde de yok.
+- Taziye VAR (Muhammet istedi). 25 m cumlesi, ISIG rakami, 18 yas alti: yok. Duzce alinmadi. Silinen/ezilen dosya yok.
