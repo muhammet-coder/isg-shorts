@@ -1,0 +1,21 @@
+Yüksekten düşme, şantiyelerde en çok can alan kaza türlerinden biri. Tehlikelerin çoğu aslında gözle görülüyor: açık bir kenar, eksik bir korkuluk, düzensiz bir iskele. Ama sahada görülen tehlike, çoğu zaman risk değerlendirmesine ve önleme geç dönüşüyor.
+
+Biz MBC World Dijital'iz. İstanbul merkezli, firmalar için dijital ürün ve yapay zekâ altyapısı geliştiriyoruz. Proje ekibimizde, on iki yıllık saha geçmişine sahip iş güvenliği uzmanı Muhammet Çelikel proje yönetimini, gemi makine mühendisi Berat Çelikel ise yapay zekâ ve otomasyon geliştirmeyi yürütüyor.
+
+Geliştirdiğimiz i se ge pro, bu boşluğu kapatıyor.
+
+Uzman sahada fotoğrafı çeker ve sisteme yükler. Yapay zekâ öner düğmesine bastığında, model fotoğrafı inceler ve tehlikeleri platformun yüz seksen beş maddelik tehlike kataloğundan seçerek önerir.
+
+Bu fotoğrafta üç tehlike buldu: iskele platformunda eksik korkuluk ve yük birikimi, sarkan uzatma kablosu ve yüksekten malzeme düşmesi. Her önerinin yanında, fotoğrafta ne gördüğünü anlatan kısa bir gerekçe var.
+
+Son karar uzmanda. Riske dönüştür dediğinde, Fayn Kinni yöntemine göre puanlanmış risk kartı oluşur. Olasılık, frekans, şiddet, önlemler, sorumlu ve termin dolar. Bu örnekte risk skoru üç yüz altmış, yani yüksek risk.
+
+Uzmanın aklına bir soru takıldığında asistana sorar. Asistan, korkuluk ölçülerini yönetmelik dayanağıyla birlikte cevaplar.
+
+Yapay zekâ yalnızca katalogdaki tehlikelerden seçim yapar, gerekçesini gösterir ve uzman onaylamadan hiçbir şey kayda geçmez. Fotoğraf saklanmaz.
+
+Uygulanabilir mi? Sistem bugün i se ge pro nokta kom adresinde canlı çalışıyor. Telefon ya da tabletten tarayıcıyla açılıyor, kurulum gerekmiyor. Katalog inşaatın yanında fabrika, depo, gıda, otel ve sağlık gibi sektörleri de kapsıyor.
+
+Maliyeti ne? Fotoğraf başına yapay zekâ maliyeti bir liranın çok altında, ek donanım gerekmiyor. Ortak sağlık güvenlik birimleri, firmaların iş güvenliği ekipleri ve taşeronlar aynı sistemi kullanabiliyor; mevcut kurumsal yazılımların yanında saha katmanı olarak da çalışıyor.
+
+Sahada görülen tehlike, aynı gün takip edilen bir önleme dönüşür. i se ge pro, fotoğraftan önleme. i se ge pro nokta kom.
