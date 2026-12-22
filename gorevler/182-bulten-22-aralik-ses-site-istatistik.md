@@ -1,0 +1,9 @@
+# Gorev 182: 22 Aralik bulteni: sesler + site + istatistik
+
+Muhammet onayladi ("Evet", 19:42 TR) ve istatistik icin "Ekle" dedi sayilir DEGIL: istatistik asagida ayri. KISALTMADAN AYNEN: `gorevler/ref/mark_aralik22.txt` ve `gorevler/ref/muhammet_aralik22.txt`. Yeniden yazma.
+YONTEM: Gorev 179/180 ile birebir ayni (edge-tts ~/mp2/venv, rate +0%, atempo YOK): Mark tr-TR-AhmetNeural +0Hz; Muhammet tr-TR-AhmetNeural -15Hz; mp3+vtt+txt -> `ciktilar` `bulten/2026-12-22/` (mark.*, muhammet.*).
+DOGRULANDI (Claude kontrol etti): Amasra 7 Aralik, Tarlaagzi koyu ozel maden, Rıza Silahtar (53) 21 Aralik gece oldu, olu 4, yarali 12 tedavide; Bolu Umutkent 46 yas isci ic merdivenden dustu, agir, Bolu Izzet Baysal EAH (Son Dakika/IHA 22.12 17:27); Gaziantep 15 Temmuz Mah. fizyoterapi merkezi yangini 2 kadin 1 cocuk oldu (DHA 22.12 15:04). 6331 m.15 resmi PDF ile kontrol edildi (f.2 rapor, f.4 masraf). Sen yine de metindeki olgusal ayrintilari kaynaktan hizla kontrol et; celisen cumleyi duzeltip raporla.
+KURALLAR: Taziye YOK. ISIG rakami yok. 18 yas alti isim yok. Surucusuz/surucu makine olayi yok (25 m cumlesi yok).
+SITE: 22 Aralik bulten sayfasi (haber odakli slug, ornek 2026-12-22-amasra-maden-olu-sayisi-4-bolu-insaat-gaziantep-yangin), kaynak linkleri: sondakika.com/guncel/haber-bartin-amasra-da-madende-yaralanan-isci-riza-20548622/ ; sondakika.com/yerel/haber-bartin-amasra-daki-patlamada-olen-madenci-topraga-20551334/ ; sondakika.com/3-sayfa/haber-bolu-da-3-katli-insaatin-ic-merdiveninden-dusen-20551221/ ; sondakika.com/guncel/haber-gaziantep-te-fizyoterapi-merkezi-yangininda-20550579/. Video yokken VideoObject yazma.
+ISTATISTIK (Muhammet "Ekle" diyecek; BU GOREVDE YAPMA, 183'te gelecek).
+SONUC: ciktilar `kontrol/182-sonuc.md` (PUSH; ses sureleri, m.15 sonucu, site linki) + Telegram kisa (git -c user.name=isgpro-ajan; force yok). Yayin cron'una ve tg-okuyucuya dokunma. Silme yok. ONCELIKLI.
