@@ -1,5 +1,6 @@
 # Gorev 205: 31 Aralik bulteni: sesler + site sayfasi + istatistik
 
+GUNCELLEME 18:33 TR: `ref/mark_aralik31.txt` icinde Kocaeli cumlesi degisti (Vural Ulker ... beyin olumu gerceklesip hayatini kaybetti. Olum haberi bugun duyuruldu.). Mark sesini ve site metnini GUNCEL ref dosyasindan YENIDEN URET (once urettiysen uzerine yaz, ayni yola push et); Muhammet sesi degismedi. Siteye yeni Mark metnini yaz.
 Muhammet onayladi (18:25 TR). KISALTMADAN AYNEN: `gorevler/ref/mark_aralik31.txt` ve `gorevler/ref/muhammet_aralik31.txt`. Yeniden yazma, kendi yorumunu ekleme, cumle cikarma. Yalniz olgusal ayrintiyi kaynaktan kontrol et; celisen/dogrulanamayan cumle varsa metne dokunmadan raporla.
 1) SES: Gorev 185-200 ile birebir ayni yontem (edge-tts ~/mp2/venv, rate +0%, atempo YOK, WordBoundary vtt): Mark tr-TR-AhmetNeural +0Hz; Muhammet tr-TR-AhmetNeural -15Hz. mp3+vtt+txt -> `ciktilar` `bulten/2026-12-31/` (mark.*, muhammet.*). 1.5 sn ustu sessizlik kalmasin.
 DOGRULANDI (Claude kontrol etti, 31 Aralik Persembe):
