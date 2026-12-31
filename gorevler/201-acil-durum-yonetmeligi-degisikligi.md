@@ -1,4 +1,4 @@
-# Gorev 198: Isyerlerinde Acil Durumlar Yonetmeligi degisikligini hafizaya kaydet
+# Gorev 201: Isyerlerinde Acil Durumlar Yonetmeligi degisikligini hafizaya kaydet
 
 Muhammet onayladi (31 Aralik 2026 08:28 TR, "Gönder").
 
@@ -6,4 +6,4 @@ Muhammet onayladi (31 Aralik 2026 08:28 TR, "Gönder").
 2) Ajanin kalici mevzuat hafizasina kaydet (ornek: ~/isgpro/mevzuat/acil_durumlar_yonetmeligi_2026-12-31.md): tam metin + madde madde ozet. Ozette en az: tanimlar (toplanma yeri, acil durum ekipmani, tasinabilir otomatik sok cihazi/OED), acil durum ekipleri ve gorevleri, yillik yangin tatbikati (maden haric) ve diger tatbikat sureleri (cok tehlikeli 2, tehlikeli 4, az tehlikeli 6 yil — resmi metinden dogrula), OED kademeleri (500+ 1.1.2027, 200-499 1.1.2028, 100-199 1.1.2029 — dogrula; patlayici ortam ve yer alti maden haric), ekipmanlarin hazir/bakimli tutulmasi, mevcut planlarin 1 yil icinde revizyonu, onceki tatbikatlarin mevcut periyot sonuna kadar gecerliligi, yururluk tarihi. Ozetteki her bilgi resmi metinle uyusmali; uyusmayan varsa resmi metni esas al ve farki raporla.
 3) Bulten metinleri, yorum cevap taslaklari (~/yorum191/taslak_yonerge.txt) ve acil durum plani islerinde bu guncel hukumlerin esas alinacagini ajanin kalici talimatina (CLAUDE.md / ilgili yonerge dosyalari) ekle; eski hukumlere atif yapilmasin. Mevcut talimatlarin geri kalanina dokunma.
 4) Degisiklikten etkilenen kendi sablonlarimizi TESPIT ET ve RAPORLA, DEGISTIRME: acil durum eylem plani sablonu/ureticisi (isg-pro-app dahil erisebildiklerin), isg-pro.com sitesindeki acil durum icerikleri/haber sayfalari, sinav sorusu bankasinda tatbikat/acil durum sorulari. Her biri icin: dosya, eski ifade, olmasi gereken.
-SONUC: ciktilar `kontrol/198-sonuc.md` (PUSH): kaydedilen dosya yolu, ozet, eklenen talimat satirlari, etkilenen sablon listesi, resmi metinle uyusmazliklar. Telegram kisa. git -c user.name=isgpro-ajan; force yok. Silme yok.
+SONUC: ciktilar `kontrol/201-sonuc.md` (PUSH): kaydedilen dosya yolu, ozet, eklenen talimat satirlari, etkilenen sablon listesi, resmi metinle uyusmazliklar. Telegram kisa. git -c user.name=isgpro-ajan; force yok. Silme yok.
